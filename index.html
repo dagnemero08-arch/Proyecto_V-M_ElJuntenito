@@ -1,0 +1,3631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Junteñito | Vino y Mermelada Artesanal de Ciruela</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vino-oscuro: #4a0e2e;
+            --vino-principal: #721445;
+            --vino-brillante: #9b1c5e;
+            --dorado: #d4a359;
+            --dorado-claro: #f4e3c3;
+            --crema-fondo: #fcf9f5;
+            --blanco: #ffffff;
+            --texto-oscuro: #23181d;
+            --texto-suave: #63535b;
+            --verde-exito: #2e7d32;
+            --rojo-alerta: #c62828;
+            --ambar-alerta: #ef6c00;
+            --sombra: 0 10px 30px rgba(74, 14, 46, 0.08);
+            --sombra-hover: 0 18px 38px rgba(74, 14, 46, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--crema-fondo);
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Navegación */
+        header {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(114, 20, 69, 0.1);
+            padding: 0.9rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--vino-oscuro);
+            user-select: none;
+        }
+
+        .logo-badge {
+            background: var(--vino-principal);
+            color: var(--dorado-claro);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--dorado);
+            flex-shrink: 0;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(74, 14, 46, 0.2);
+        }
+
+        .logo-text strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--vino-brillante);
+            font-weight: 600;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto-oscuro);
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--vino-principal);
+        }
+
+        .acciones-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Oculto por defecto: solo visible cuando inicia sesión el administrador */
+        .controles-admin {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .controles-admin.activo {
+            display: flex;
+        }
+
+        .btn-subir-fotos {
+            background: var(--dorado-claro);
+            color: var(--vino-oscuro);
+            border: 1px solid var(--dorado);
+            padding: 0.6rem 0.95rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-subir-fotos:hover {
+            background: var(--dorado);
+        }
+
+        .btn-registros-admin {
+            background: var(--vino-oscuro);
+            color: var(--dorado-claro);
+            border: 1px solid var(--dorado);
+            padding: 0.6rem 0.95rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-registros-admin:hover {
+            background: var(--vino-principal);
+        }
+
+        .btn-salir-admin {
+            background: #f5eff2;
+            color: var(--vino-oscuro);
+            border: 1px solid rgba(114, 20, 69, 0.25);
+            padding: 0.58rem 0.78rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.76rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-salir-admin:hover {
+            background: #e9dce2;
+        }
+
+        .btn-carrito-nav {
+            background: var(--vino-principal);
+            color: var(--blanco);
+            border: none;
+            padding: 0.68rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(114, 20, 69, 0.25);
+        }
+
+        .btn-carrito-nav:hover {
+            background: var(--vino-oscuro);
+            transform: translateY(-2px);
+        }
+
+        .badge-contador {
+            background: var(--dorado);
+            color: var(--vino-oscuro);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        /* Estilos del Formulario "+ Ingresar Nuevo Producto al Catálogo" */
+        .catalogo-nuevo-box {
+            background: var(--blanco);
+            max-width: 960px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+            border: 1px solid rgba(114, 20, 69, 0.14);
+            max-height: 92vh;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .catalogo-nuevo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.4rem;
+        }
+
+        .catalogo-nuevo-header h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #8b2646;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .catalogo-grid-5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .catalogo-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .catalogo-campo label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #23181d;
+            margin-bottom: 0.45rem;
+        }
+
+        .catalogo-campo input,
+        .catalogo-campo select {
+            width: 100%;
+            padding: 0.75rem 0.95rem;
+            border-radius: 12px;
+            border: 1.5px solid #e5d8de;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--texto-oscuro);
+            background: var(--blanco);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .catalogo-campo input::placeholder {
+            color: #9e9197;
+        }
+
+        .catalogo-campo input:focus,
+        .catalogo-campo select:focus {
+            outline: none;
+            border-color: #8b2646;
+            box-shadow: 0 0 0 3px rgba(139, 38, 70, 0.12);
+        }
+
+        .btn-guardar-publicar {
+            background: #8b2646;
+            color: var(--blanco);
+            border: none;
+            padding: 0.85rem 1.8rem;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            margin-top: 0.3rem;
+            box-shadow: 0 6px 16px rgba(139, 38, 70, 0.25);
+        }
+
+        .btn-guardar-publicar:hover {
+            background: var(--vino-oscuro);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, var(--vino-oscuro) 0%, var(--vino-principal) 60%, #8c1d56 100%);
+            color: var(--blanco);
+            padding: 4rem 5%;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(212, 163, 89, 0.2);
+            border: 1px solid var(--dorado);
+            color: var(--dorado-claro);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 span {
+            color: var(--dorado);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            max-width: 540px;
+        }
+
+        .hero-botones {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primario {
+            background: var(--dorado);
+            color: var(--vino-oscuro);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primario:hover {
+            background: #e5b56b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 163, 89, 0.35);
+        }
+
+        .btn-secundario {
+            background: transparent;
+            color: var(--blanco);
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            padding: 0.9rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-secundario:hover {
+            border-color: var(--blanco);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Tarjeta visual del Hero */
+        .hero-destacado-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 26px;
+            padding: 1.2rem;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .hero-foto-contenedor {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 1.1rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+            background: #2b0719;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-height: 430px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-foto-contenedor img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            cursor: zoom-in;
+            transition: transform 0.4s ease;
+        }
+
+        .hero-destacado-card:hover .hero-foto-contenedor img {
+            transform: scale(1.02);
+        }
+
+        .promo-ribbon {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: #d32f2f;
+            color: white;
+            font-weight: 800;
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+
+        /* Franja de Beneficios */
+        .beneficios {
+            background: var(--blanco);
+            padding: 2.3rem 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .beneficio-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .beneficio-icono {
+            width: 54px;
+            height: 54px;
+            background: var(--dorado-claro);
+            color: var(--vino-principal);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 1px solid rgba(212, 163, 89, 0.45);
+        }
+
+        .beneficio-icono img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            cursor: zoom-in;
+        }
+
+        .beneficio-item h4 {
+            font-size: 0.95rem;
+            color: var(--vino-oscuro);
+        }
+
+        .beneficio-item p {
+            font-size: 0.82rem;
+            color: var(--texto-suave);
+        }
+
+        /* Sección Vitrina */
+        .seccion {
+            padding: 4.5rem 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .seccion-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 2.8rem;
+        }
+
+        .seccion-header span {
+            color: var(--vino-brillante);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+        }
+
+        .seccion-header h2 {
+            font-size: 2.6rem;
+            color: var(--vino-oscuro);
+            margin: 0.5rem 0 1rem;
+        }
+
+        .filtros {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filtro-btn {
+            background: var(--blanco);
+            border: 1px solid rgba(114, 20, 69, 0.2);
+            color: var(--texto-oscuro);
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filtro-btn.activo, .filtro-btn:hover {
+            background: var(--vino-principal);
+            color: var(--blanco);
+            border-color: var(--vino-principal);
+        }
+
+        .grid-productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 2rem;
+        }
+
+        .producto-card {
+            background: var(--blanco);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            transition: all 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(114, 20, 69, 0.08);
+            position: relative;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sombra-hover);
+        }
+
+        .producto-card.agotado-card {
+            opacity: 0.85;
+        }
+
+        .etiqueta-oferta {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #d32f2f;
+            color: white;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 50px;
+            z-index: 3;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+        }
+
+        /* Indicador visual de stock en la tarjeta */
+        .badge-stock {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 50px;
+            margin-bottom: 0.9rem;
+            width: fit-content;
+            transition: all 0.25s ease;
+        }
+
+        .badge-stock.disponible {
+            background: #e8f5e9;
+            color: var(--verde-exito);
+            border: 1px solid #c8e6c9;
+        }
+
+        .badge-stock.bajo {
+            background: #fff3e0;
+            color: var(--ambar-alerta);
+            border: 1px solid #ffe0b2;
+        }
+
+        .badge-stock.agotado {
+            background: #ffebee;
+            color: var(--rojo-alerta);
+            border: 1px solid #ffcdd2;
+        }
+
+        .punto-stock {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            display: inline-block;
+        }
+
+        .producto-imagen {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            max-height: 310px;
+            background: linear-gradient(145deg, #f7eef2 0%, #efe1d1 100%);
+            position: relative;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .producto-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .producto-card:hover .producto-imagen img {
+            transform: scale(1.06);
+        }
+
+        .btn-zoom {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--vino-oscuro);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+            z-index: 2;
+        }
+
+        .producto-info {
+            padding: 1.6rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .producto-categoria {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--vino-brillante);
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .producto-titulo {
+            font-size: 1.35rem;
+            color: var(--vino-oscuro);
+            margin-bottom: 0.5rem;
+        }
+
+        .producto-desc {
+            font-size: 0.9rem;
+            color: var(--texto-suave);
+            margin-bottom: 0.9rem;
+            flex-grow: 1;
+        }
+
+        .producto-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #f0e8ec;
+        }
+
+        .precio {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--vino-oscuro);
+        }
+
+        .precio small {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--texto-suave);
+        }
+
+        .btn-agregar {
+            background: var(--vino-principal);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.3rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-agregar:hover:not(:disabled) {
+            background: var(--vino-oscuro);
+            transform: scale(1.03);
+        }
+
+        .btn-agregar:disabled {
+            background: #b8aab1;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Galería Real de Productos */
+        .galeria-real {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .galeria-item {
+            border-radius: 22px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 1 / 1;
+            max-height: 360px;
+            box-shadow: var(--sombra);
+            cursor: zoom-in;
+            background: #eadce2;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .galeria-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(35, 10, 22, 0.92));
+            color: white;
+            padding: 2rem 1.3rem 1.1rem;
+        }
+
+        /* Sección Locales Autorizados */
+        .locales-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .local-card {
+            background: var(--blanco);
+            padding: 1.8rem;
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+            border-left: 5px solid var(--dorado);
+        }
+
+        .local-card h3 {
+            color: var(--vino-oscuro);
+            margin-bottom: 0.6rem;
+            font-size: 1.25rem;
+        }
+
+        .local-detalle {
+            font-size: 0.9rem;
+            color: var(--texto-suave);
+            margin-bottom: 0.4rem;
+        }
+
+        .local-estado {
+            display: inline-block;
+            margin-top: 0.8rem;
+            background: #e8f5e9;
+            color: var(--verde-exito);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 50px;
+        }
+
+        /* Panel Lateral del Carrito y Reserva */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(35, 24, 29, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .overlay.abierto {
+            display: flex;
+        }
+
+        .carrito-panel {
+            background: var(--blanco);
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            overflow-y: auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -10px 0 40px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-cerrar {
+            background: #f5eff2;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--vino-oscuro);
+            flex-shrink: 0;
+        }
+
+        .item-carrito {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f3ecef;
+            gap: 1rem;
+        }
+
+        .item-carrito-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .item-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid #eee;
+            flex-shrink: 0;
+        }
+
+        .item-controles {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-cant {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .btn-cant:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .alerta-promo {
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            color: #795548;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin: 1rem 0;
+            font-weight: 600;
+        }
+
+        .formulario-reserva {
+            margin-top: 1.5rem;
+            background: var(--crema-fondo);
+            padding: 1.4rem;
+            border-radius: 16px;
+            border: 1px solid rgba(114, 20, 69, 0.12);
+        }
+
+        .formulario-reserva h4 {
+            color: var(--vino-oscuro);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .campo {
+            margin-bottom: 1rem;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            color: var(--texto-oscuro);
+        }
+
+        .campo input, .campo select {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 10px;
+            border: 1px solid #d5c8ce;
+            font-family: inherit;
+            font-size: 0.92rem;
+            background: white;
+        }
+
+        /* Tarjetas dinámicas de método de pago */
+        .panel-pago-detalle {
+            background: var(--blanco);
+            border: 1.5px solid rgba(114, 20, 69, 0.22);
+            border-radius: 14px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.86rem;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-pago-detalle h5 {
+            color: var(--vino-principal);
+            font-size: 0.92rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dato-bancario-fila {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f9f3f6;
+            padding: 0.45rem 0.7rem;
+            border-radius: 8px;
+            margin-bottom: 0.4rem;
+            font-size: 0.84rem;
+        }
+
+        .btn-copiar {
+            background: var(--vino-principal);
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-copiar:hover {
+            background: var(--vino-oscuro);
+        }
+
+        .deuna-badge {
+            display: inline-block;
+            background: #4b187a;
+            color: #fff;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+        }
+
+        .resumen-totales {
+            margin: 1.2rem 0;
+            padding-top: 1rem;
+            border-top: 2px dashed #e2d4db;
+        }
+
+        .linea-total {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .linea-total.final {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--vino-oscuro);
+            margin-top: 0.5rem;
+        }
+
+        /* Modal Confirmación / Factura Personalizada */
+        .modal-confirmacion {
+            position: fixed;
+            inset: 0;
+            background: rgba(35, 24, 29, 0.84);
+            z-index: 1100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-confirmacion.activo {
+            display: flex;
+        }
+
+        .ticket-box {
+            background: white;
+            max-width: 490px;
+            width: 100%;
+            border-radius: 24px;
+            padding: 1.8rem;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+            max-height: 94vh;
+            overflow-y: auto;
+            border-top: 8px solid var(--vino-principal);
+            position: relative;
+        }
+
+        /* Cabecera de Factura Personalizada con Logo Completo sin Recortes */
+        .factura-logo-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-bottom: 0.9rem;
+            margin-bottom: 0.9rem;
+            border-bottom: 2px solid var(--dorado-claro);
+        }
+
+        .factura-emblema-vino {
+            width: 100%;
+            max-width: 240px;
+            border-radius: 16px;
+            background: #ffffff;
+            border: 2.5px solid var(--dorado);
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(114, 20, 69, 0.18);
+            margin-bottom: 0.7rem;
+        }
+
+        .factura-emblema-vino img {
+            width: 100%;
+            height: auto;
+            max-height: 115px;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .factura-marca-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: var(--vino-oscuro);
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .factura-marca-subtitulo {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--vino-brillante);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .factura-ruc-info {
+            font-size: 0.75rem;
+            color: var(--texto-suave);
+            margin-top: 4px;
+        }
+
+        /* Contenedor de Código de Barras en Factura */
+        .factura-barcode-wrapper {
+            background: #ffffff;
+            border: 1.5px dashed rgba(114, 20, 69, 0.35);
+            border-radius: 14px;
+            padding: 0.75rem 1rem 0.55rem;
+            margin: 0.85rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .factura-barcode-svg {
+            width: 100%;
+            max-width: 280px;
+            height: 54px;
+            display: block;
+        }
+
+        .factura-barcode-texto {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: var(--vino-oscuro);
+            margin-top: 4px;
+        }
+
+        .factura-tabla-detalle {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.6rem;
+            font-size: 0.83rem;
+        }
+
+        .factura-tabla-detalle th {
+            text-align: left;
+            color: var(--vino-oscuro);
+            border-bottom: 1.5px solid #e5d6dd;
+            padding: 4px 2px;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+        }
+
+        .factura-tabla-detalle td {
+            padding: 5px 2px;
+            border-bottom: 1px solid #f2eaee;
+            color: var(--texto-oscuro);
+        }
+
+        .factura-tabla-detalle td:last-child,
+        .factura-tabla-detalle th:last-child {
+            text-align: right;
+        }
+
+        /* Panel de Registros Diarios e Inventario (Administrador) */
+        .registros-box {
+            background: var(--blanco);
+            max-width: 980px;
+            width: 100%;
+            border-radius: 24px;
+            padding: 1.8rem;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .registros-resumen {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 0.9rem;
+            margin: 1rem 0;
+        }
+
+        .stat-card-admin {
+            background: var(--crema-fondo);
+            border: 1px solid rgba(114, 20, 69, 0.14);
+            border-radius: 14px;
+            padding: 0.85rem 1rem;
+        }
+
+        .stat-card-admin span {
+            font-size: 0.76rem;
+            color: var(--texto-suave);
+            text-transform: uppercase;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-card-admin strong {
+            font-size: 1.35rem;
+            color: var(--vino-oscuro);
+            font-weight: 800;
+        }
+
+        .registros-herramientas {
+            display: flex;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.9rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .registros-filtros {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .registros-filtros input, .registros-filtros select {
+            padding: 0.55rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid #d5c8ce;
+            font-family: inherit;
+            font-size: 0.85rem;
+            background: white;
+        }
+
+        .registros-lista-scroll {
+            overflow-y: auto;
+            flex-grow: 1;
+            padding-right: 4px;
+        }
+
+        /* Estilos exclusivos de gestión de inventario en administrador */
+        .inventario-item-admin {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: #fcf9f5;
+            border: 1px solid rgba(114, 20, 69, 0.14);
+            border-left: 5px solid var(--dorado);
+            border-radius: 14px;
+            padding: 0.95rem 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .inventario-prod-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 240px;
+            flex: 1;
+        }
+
+        .inventario-prod-info img {
+            width: 54px;
+            height: 54px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid #e5d8de;
+        }
+
+        .inventario-controles-stock {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-stock-ajuste {
+            background: var(--blanco);
+            border: 1px solid rgba(114, 20, 69, 0.25);
+            color: var(--vino-oscuro);
+            padding: 0.42rem 0.7rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-stock-ajuste:hover {
+            background: var(--vino-principal);
+            color: white;
+        }
+
+        .btn-eliminar-prod-admin {
+            background: #ffebee;
+            border: 1px solid #ef9a9a;
+            color: #c62828;
+            padding: 0.42rem 0.68rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-eliminar-prod-admin:hover {
+            background: #c62828;
+            color: white;
+        }
+
+        .input-stock-admin {
+            width: 74px;
+            padding: 0.42rem 0.5rem;
+            border-radius: 8px;
+            border: 1.5px solid var(--vino-principal);
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--vino-oscuro);
+            background: white;
+        }
+
+        .registro-item-card {
+            background: #fcf9f5;
+            border: 1px solid rgba(114, 20, 69, 0.14);
+            border-left: 5px solid var(--vino-principal);
+            border-radius: 14px;
+            padding: 1rem 1.15rem;
+            margin-bottom: 0.85rem;
+            font-size: 0.87rem;
+        }
+
+        .registro-cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px dashed #e2d4db;
+        }
+
+        .registro-codigo-tag {
+            background: var(--vino-principal);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.82rem;
+            letter-spacing: 0.8px;
+        }
+
+        .registro-detalle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 0.45rem 1rem;
+            color: var(--texto-oscuro);
+        }
+
+        .registro-productos-lista {
+            margin-top: 0.55rem;
+            padding-top: 0.55rem;
+            border-top: 1px solid #efe6ea;
+            font-size: 0.83rem;
+            color: var(--texto-suave);
+        }
+
+        .error-admin {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+            padding: 0.6rem 0.8rem;
+            border-radius: 10px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .estado-envio-box {
+            background: #eef8f1;
+            border: 1px solid #b7e1c2;
+            color: #1b5e20;
+            padding: 0.55rem 0.85rem;
+            border-radius: 10px;
+            font-size: 0.81rem;
+            font-weight: 700;
+            margin-bottom: 0.85rem;
+        }
+
+        .visor-img-grande {
+            max-width: 94vw;
+            max-height: 86vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        /* Toast notificación */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--vino-oscuro);
+            color: white;
+            padding: 0.9rem 1.6rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            transition: transform 0.3s ease;
+            z-index: 1200;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        footer {
+            background: var(--vino-oscuro);
+            color: rgba(255, 255, 255, 0.85);
+            text-align: center;
+            padding: 3rem 5%;
+            margin-top: 4rem;
+        }
+
+        footer h3 {
+            color: var(--dorado);
+            margin-bottom: 0.5rem;
+        }
+
+        .acceso-discreto-footer {
+            margin-top: 1.2rem;
+            font-size: 0.75rem;
+            opacity: 0.45;
+            cursor: pointer;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+
+        .acceso-discreto-footer:hover {
+            opacity: 0.9;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 3.2rem 5%;
+            }
+            .hero h1 { font-size: 2.3rem; }
+            .hero p { margin: 0 auto 2rem; }
+            .hero-botones { justify-content: center; }
+            nav ul { display: none; }
+            .catalogo-grid-5 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .catalogo-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 540px) {
+            header { padding: 0.75rem 4%; }
+            .logo-text strong { font-size: 1.15rem; }
+            .btn-subir-fotos, .btn-registros-admin { padding: 0.5rem 0.7rem; font-size: 0.73rem; }
+            .btn-carrito-nav { padding: 0.6rem 0.95rem; font-size: 0.85rem; }
+            .hero h1 { font-size: 1.95rem; }
+            .seccion { padding: 3rem 4%; }
+            .seccion-header h2 { font-size: 2rem; }
+            .carrito-panel { padding: 1.3rem; }
+            .registros-box { padding: 1.2rem; }
+            .catalogo-nuevo-box { padding: 1.3rem; }
+            .catalogo-grid-5 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header>
+        <div class="logo">
+            <div class="logo-badge" ondblclick="abrirLoginAdmin()" title="El Junteñito">
+                <!-- Logo SVG Botella y Copa de Vino -->
+                <svg width="26" height="26" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M23 6H29V15L33 21V54C33 56.2 31.2 58 29 58H23C20.8 58 19 56.2 19 54V21L23 15V6Z" fill="#f4e3c3" stroke="#d4a359" stroke-width="2"/>
+                    <rect x="21" y="30" width="10" height="14" rx="1" fill="#721445"/>
+                    <path d="M39 26H51L49.5 36C49 39.5 46.5 42 45 42C43.5 42 41 39.5 40.5 36L39 26Z" fill="#f4e3c3" stroke="#d4a359" stroke-width="2"/>
+                    <path d="M45 42V55M40 56H50" stroke="#d4a359" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <a href="#" style="text-decoration: none; color: inherit;">
+                <div class="logo-text">
+                    <strong>El Junteñito</strong>
+                    <span>Tradición Artesanal</span>
+                </div>
+            </a>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#vitrina">Vitrina</a></li>
+                <li><a href="#galeria">Fotos Reales</a></li>
+                <li><a href="#locales">Locales Autorizados</a></li>
+            </ul>
+        </nav>
+
+        <div class="acciones-nav">
+            <!-- Controles visibles únicamente tras iniciar sesión como administrador -->
+            <div id="controles-admin" class="controles-admin">
+                <button class="btn-registros-admin" onclick="abrirModalInventarioAdmin()" title="Administrar stock disponible en tiempo real">
+                    📦 Inventario <span class="badge-contador" id="contador-inventario-nav">0</span>
+                </button>
+                <button class="btn-registros-admin" onclick="abrirModalRegistrosAdmin()" title="Ver historial diario de pedidos guardados">
+                    📋 Registros <span class="badge-contador" id="contador-registros-nav">0</span>
+                </button>
+                <button class="btn-subir-fotos" onclick="abrirModalAgregarProducto()" title="Ingresar un nuevo producto al catálogo">
+                    ➕ Agregar Producto
+                </button>
+                <button class="btn-salir-admin" onclick="cerrarSesionAdmin()" title="Cerrar modo administrador">
+                    🔒 Salir
+                </button>
+            </div>
+
+            <button class="btn-carrito-nav" onclick="abrirCarrito()">
+                🛒 Pedido <span class="badge-contador" id="contador-nav">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sección Principal (Hero) -->
+    <section class="hero">
+        <div>
+            <span class="hero-tag">100% Natural • Elaboración Artesanal</span>
+            <h1>Herencia de nuestra tierra, <span>tradición en cada copa</span></h1>
+            <p>Descubre el auténtico sabor del <strong>Vino de Ciruela El Junteñito</strong> y nuestra mermelada artesanal. Separa tu pedido en línea, elige tu forma de pago y retira sin esperas en cualquiera de nuestros locales autorizados.</p>
+            <div class="hero-botones">
+                <a href="#vitrina" class="btn-primario">Explorar Vitrina y Separar</a>
+                <a href="#locales" class="btn-secundario">Ver Puntos de Retiro</a>
+            </div>
+        </div>
+
+        <div class="hero-destacado-card">
+            <div class="hero-foto-contenedor">
+                <span class="promo-ribbon">🔥 PROMO: 2 x $5 (165 ml)</span>
+                <img id="img-hero-promo" src="" alt="Promoción Vino de Ciruela El Junteñito 165 ml, 375 ml y 750 ml" loading="eager" referrerpolicy="no-referrer" onclick="verImagenGrande(this.src)">
+            </div>
+            <button id="btn-promo-hero" class="btn-primario" style="width: 100%;" onclick="agregarPromoRapida()">
+                + Aprovechar Promo 2 botellas de 165 ml por $5
+            </button>
+        </div>
+    </section>
+
+    <!-- Franja de Confianza -->
+    <div class="beneficios">
+        <div class="beneficio-item">
+            <div class="beneficio-icono">
+                <img id="img-beneficio-ciruela" src="" alt="Ciruelas seleccionadas" loading="lazy" referrerpolicy="no-referrer" onclick="verImagenGrande(this.src)">
+            </div>
+            <div>
+                <h4>Fruta Seleccionada</h4>
+                <p>Cosecha fresca de ciruelas de nuestra tierra.</p>
+            </div>
+        </div>
+        <div class="beneficio-item">
+            <div class="beneficio-icono">🛍️</div>
+            <div>
+                <h4>Stock en Tiempo Real</h4>
+                <p>El stock se actualiza automáticamente al agregar al carrito.</p>
+            </div>
+        </div>
+        <div class="beneficio-item">
+            <div class="beneficio-icono">💳</div>
+            <div>
+                <h4>Pago Flexible</h4>
+                <p>Cancela por transferencia, DeUna! o en tienda.</p>
+            </div>
+        </div>
+        <div class="beneficio-item">
+            <div class="beneficio-icono">📍</div>
+            <div>
+                <h4>Locales Autorizados</h4>
+                <p>Retira en el punto más cercano a ti.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vitrina de Productos -->
+    <section id="vitrina" class="seccion">
+        <div class="seccion-header">
+            <span>Catálogo Oficial • Stock en Vivo</span>
+            <h2>Nuestra Vitrina Artesanal</h2>
+            <p>A medida que agregas productos a tu pedido, el stock disponible se actualiza automáticamente en tiempo real.</p>
+        </div>
+
+        <div class="filtros">
+            <button class="filtro-btn activo" onclick="filtrarProductos('todos', this)">Todos los Productos</button>
+            <button class="filtro-btn" onclick="filtrarProductos('vino', this)">Vinos de Ciruela</button>
+            <button class="filtro-btn" onclick="filtrarProductos('mermelada', this)">Mermeladas y Conservas</button>
+        </div>
+
+        <div class="grid-productos" id="contenedor-productos"></div>
+    </section>
+
+    <!-- Galería Real de Productos -->
+    <section id="galeria" class="seccion" style="padding-top: 1rem;">
+        <div class="seccion-header">
+            <span>Presentación Real</span>
+            <h2>Calidad Artesanal en Cada Detalle</h2>
+            <p>Conoce nuestras botellas de 165 ml, 375 ml y 750 ml con malla protectora y nuestra mermelada de ciruela.</p>
+        </div>
+
+        <div class="galeria-real">
+            <div class="galeria-item" onclick="verImagenGrande(document.getElementById('img-gal-165').src)">
+                <img id="img-gal-165" src="" alt="Botella Vino de Ciruela 165 ml" loading="lazy" referrerpolicy="no-referrer">
+                <div class="galeria-caption">
+                    <h3 class="serif">Botella 165 ml</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.9;">Presentación personal con malla protectora.</p>
+                </div>
+            </div>
+
+            <div class="galeria-item" onclick="verImagenGrande(document.getElementById('img-gal-375').src)">
+                <img id="img-gal-375" src="" alt="Botella Vino de Ciruela 375 ml" loading="lazy" referrerpolicy="no-referrer">
+                <div class="galeria-caption">
+                    <h3 class="serif">Botella 375 ml</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.9;">Equilibrio perfecto entre dulzor natural y cuerpo.</p>
+                </div>
+            </div>
+
+            <div class="galeria-item" onclick="verImagenGrande(document.getElementById('img-gal-750').src)">
+                <img id="img-gal-750" src="" alt="Botella Vino de Ciruela 750 ml" loading="lazy" referrerpolicy="no-referrer">
+                <div class="galeria-caption">
+                    <h3 class="serif">Botella 750 ml</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.9;">Ideal para celebraciones y obsequios.</p>
+                </div>
+            </div>
+
+            <div class="galeria-item" onclick="verImagenGrande(document.getElementById('img-gal-mermelada').src)">
+                <img id="img-gal-mermelada" src="" alt="Mermelada de Ciruela - Conserva Natural" loading="lazy" referrerpolicy="no-referrer">
+                <div class="galeria-caption">
+                    <h3 class="serif">Mermelada de Ciruela</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.9;">Conserva Natural: pulpa artesanal en presentación sellada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locales Autorizados -->
+    <section id="locales" class="seccion" style="padding-top: 1rem;">
+        <div class="seccion-header">
+            <span>Puntos de Entrega Oficiales</span>
+            <h2>Locales Autorizados para Retiro</h2>
+            <p>Al separar tu pedido podrás escoger cualquiera de estos establecimientos autorizados para cancelar y retirar tus productos.</p>
+        </div>
+
+        <div class="locales-grid">
+            <div class="local-card">
+                <h3>📍 Local Matriz — Juntas del Pacífico</h3>
+                <p class="local-detalle"><strong>Dirección:</strong> Calle Principal junto al Parque Central, Comuna Juntas del Pacífico.</p>
+                <p class="local-detalle"><strong>Horario:</strong> Lunes a Domingo de 08:30 a 19:00</p>
+                <span class="local-estado">● Stock Completo Disponible</span>
+            </div>
+
+            <div class="local-card">
+                <h3>📍 Punto Autorizado — Julio Moreno (Simón Bolívar)</h3>
+                <p class="local-detalle"><strong>Dirección:</strong> Av. Central diagonal al Centro de Salud, Parroquia Simón Bolívar.</p>
+                <p class="local-detalle"><strong>Horario:</strong> Lunes a Sábado de 09:00 a 18:00</p>
+                <span class="local-estado">● Retiro Inmediato</span>
+            </div>
+
+            <div class="local-card">
+                <h3>📍 Punto Autorizado — Santa Elena Centro</h3>
+                <p class="local-detalle"><strong>Dirección:</strong> Zona Comercial, Mercado Central Local #14, Santa Elena.</p>
+                <p class="local-detalle"><strong>Horario:</strong> Martes a Domingo de 09:00 a 17:30</p>
+                <span class="local-estado">● Retiro Disponible</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Panel Lateral del Carrito y Reserva -->
+    <div class="overlay" id="overlay-carrito" onclick="cerrarSiFuera(event)">
+        <div class="carrito-panel">
+            <div class="panel-header">
+                <h3 class="serif" style="font-size: 1.5rem; color: var(--vino-oscuro);">Tu Pedido Seleccionado</h3>
+                <button class="btn-cerrar" onclick="cerrarCarrito()">✕</button>
+            </div>
+
+            <div id="lista-carrito"></div>
+
+            <div id="mensaje-promo-carrito" class="alerta-promo" style="display: none;"></div>
+
+            <div class="resumen-totales" id="bloque-totales" style="display: none;">
+                <div class="linea-total">
+                    <span>Subtotal:</span>
+                    <span id="subtotal-txt">$0.00</span>
+                </div>
+                <div class="linea-total" style="color: var(--verde-exito); font-weight: 600;">
+                    <span>Descuento Promo (2x$5 en 165ml):</span>
+                    <span id="descuento-txt">-$0.00</span>
+                </div>
+                <div class="linea-total final">
+                    <span>Total a Cancelar:</span>
+                    <span id="total-txt">$0.00</span>
+                </div>
+
+                <form class="formulario-reserva" onsubmit="confirmarPedido(event)">
+                    <h4>Completa tu Separación y Retiro</h4>
+                    
+                    <div class="campo">
+                        <label>Nombre completo del cliente *</label>
+                        <input type="text" id="cliente-nombre" required placeholder="Ej. María Fernanda López">
+                    </div>
+
+                    <div class="campo">
+                        <label>Teléfono / WhatsApp de contacto *</label>
+                        <input type="tel" id="cliente-telefono" required placeholder="Ej. 0991234567">
+                    </div>
+
+                    <div class="campo">
+                        <label>Local autorizado para retirar *</label>
+                        <select id="local-retiro" required>
+                            <option value="">-- Selecciona un local autorizado --</option>
+                            <option value="Local Matriz — Juntas del Pacífico (Parque Central)">Local Matriz — Juntas del Pacífico</option>
+                            <option value="Punto Autorizado — Julio Moreno (Av. Central)">Punto Autorizado — Julio Moreno (Simón Bolívar)</option>
+                            <option value="Punto Autorizado — Santa Elena Centro (Mercado Local #14)">Punto Autorizado — Santa Elena Centro</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label>Forma de cancelación (Pago) *</label>
+                        <select id="metodo-pago" required onchange="actualizarDetallePago()">
+                            <option value="efectivo">Cancelar en efectivo al retirar en el local</option>
+                            <option value="transferencia">Transferencia Bancaria anticipada</option>
+                            <option value="deuna">DeUna! / Pago móvil al momento del retiro</option>
+                        </select>
+                    </div>
+
+                    <!-- BLOQUE DINÁMICO QUE CAMBIA SEGÚN LA FORMA DE CANCELACIÓN -->
+                    <div id="contenedor-detalle-pago"></div>
+
+                    <button type="submit" id="btn-submit-pedido" class="btn-primario" style="width: 100%; margin-top: 0.5rem;">
+                        Generar Factura y Separar Pedido
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Autenticación de Administrador -->
+    <div class="modal-confirmacion" id="modal-login-admin" onclick="if(event.target === this) cerrarLoginAdmin()">
+        <div class="ticket-box" style="max-width: 400px; text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+                <h3 class="serif" style="color: var(--vino-oscuro); font-size: 1.4rem;">🔐 Acceso Administrador</h3>
+                <button type="button" class="btn-cerrar" onclick="cerrarLoginAdmin()">✕</button>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--texto-suave); margin-bottom: 1.2rem;">
+                Ingresa tus credenciales para gestionar el inventario en vivo, historial diario y catálogo de productos.
+            </p>
+
+            <div id="mensaje-error-admin" class="error-admin">
+                Usuario o contraseña incorrectos.
+            </div>
+
+            <form onsubmit="validarCredencialesAdmin(event)">
+                <div class="campo">
+                    <label>Usuario Administrador *</label>
+                    <input type="text" id="admin-usuario" required autocomplete="username" placeholder="Ingresa el usuario">
+                </div>
+                <div class="campo">
+                    <label>Contraseña *</label>
+                    <input type="password" id="admin-clave" required autocomplete="current-password" placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-primario" style="width: 100%; margin-top: 0.4rem;">
+                    Ingresar como Administrador
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal "+ Ingresar Nuevo Producto" -->
+    <div class="modal-confirmacion" id="modal-agregar-producto" onclick="if(event.target === this) cerrarModalAgregarProducto()">
+        <div class="catalogo-nuevo-box">
+            <div class="catalogo-nuevo-header">
+                <h3>+ Ingresar Nuevo Producto</h3>
+                <button type="button" class="btn-cerrar" onclick="cerrarModalAgregarProducto()">✕</button>
+            </div>
+
+            <form id="form-nuevo-producto" onsubmit="guardarNuevoProducto(event)">
+                <div class="catalogo-grid-5">
+                    <div class="catalogo-campo">
+                        <label for="nuevo-prod-codigo">Código del Producto</label>
+                        <input type="text" id="nuevo-prod-codigo" required placeholder="Ej. PRD-05">
+                    </div>
+
+                    <div class="catalogo-campo">
+                        <label for="nuevo-prod-nombre">Nombre del Producto</label>
+                        <input type="text" id="nuevo-prod-nombre" required placeholder="Ej. Vino de Ciruela 500 ml">
+                    </div>
+
+                    <div class="catalogo-campo">
+                        <label for="nuevo-prod-categoria">Categoría</label>
+                        <select id="nuevo-prod-categoria" required>
+                            <option value="vino">Vinos de Ciruela</option>
+                            <option value="mermelada">Mermeladas y Conservas</option>
+                        </select>
+                    </div>
+
+                    <div class="catalogo-campo">
+                        <label for="nuevo-prod-precio">Precio Unitario ($)</label>
+                        <input type="number" id="nuevo-prod-precio" step="0.01" min="0.01" required placeholder="Ej. 6.50">
+                    </div>
+
+                    <div class="catalogo-campo">
+                        <label for="nuevo-prod-stock">Stock Inicial (Unidades)</label>
+                        <input type="number" id="nuevo-prod-stock" step="1" min="0" required placeholder="Ej. 15">
+                    </div>
+                </div>
+
+                <div class="catalogo-grid-2">
+                    <div class="catalogo-campo">
+                        <label for="nuevo-prod-url">URL de Imagen (opcional)</label>
+                        <input type="url" id="nuevo-prod-url" placeholder="https://i.ibb.co/...">
+                    </div>
+
+                    <div class="catalogo-campo">
+                        <label for="nuevo-prod-etiqueta">Etiqueta / Promoción (opcional)</label>
+                        <input type="text" id="nuevo-prod-etiqueta" placeholder="Ej. Edición Especial, Nuevo, 2 por $10...">
+                    </div>
+                </div>
+
+                <div class="catalogo-campo" style="margin-bottom: 1.2rem;">
+                    <label for="nuevo-prod-descripcion">Descripción del producto</label>
+                    <input type="text" id="nuevo-prod-descripcion" required placeholder="Ej. Botella artesanal de 500 ml elaborada con ciruelas maduras seleccionadas.">
+                </div>
+
+                <button type="submit" class="btn-guardar-publicar">
+                    Guardar y Publicar Producto
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Exclusivo de Inventario en Tiempo Real (Administrador) -->
+    <div class="modal-confirmacion" id="modal-inventario-admin" onclick="if(event.target === this) cerrarModalInventarioAdmin()">
+        <div class="registros-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+                <div>
+                    <h3 class="serif" style="color: var(--vino-oscuro); font-size: 1.55rem;">📦 Inventario en Tiempo Real</h3>
+                    <p style="font-size: 0.84rem; color: var(--texto-suave);">El stock se actualiza automáticamente con cada compra y se refleja al instante en la vitrina.</p>
+                </div>
+                <button type="button" class="btn-cerrar" onclick="cerrarModalInventarioAdmin()">✕</button>
+            </div>
+
+            <div class="registros-resumen">
+                <div class="stat-card-admin">
+                    <span>Unidades Totales</span>
+                    <strong id="inv-stat-unidades">0</strong>
+                </div>
+                <div class="stat-card-admin">
+                    <span>Valor Inventario</span>
+                    <strong id="inv-stat-valor">$0.00</strong>
+                </div>
+                <div class="stat-card-admin">
+                    <span>Stock Bajo (≤ 5)</span>
+                    <strong id="inv-stat-bajo" style="color: var(--ambar-alerta);">0</strong>
+                </div>
+                <div class="stat-card-admin">
+                    <span>Agotados</span>
+                    <strong id="inv-stat-agotados" style="color: var(--rojo-alerta);">0</strong>
+                </div>
+            </div>
+
+            <div class="registros-herramientas">
+                <span style="font-size: 0.83rem; color: var(--verde-exito); font-weight: 700;">
+                    ● Sincronización automática activa
+                </span>
+                <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+                    <button type="button" class="btn-registros-admin" onclick="exportarInventarioExcel()" title="Descargar inventario completo en archivo Excel (.CSV)">
+                        ⬇️ Exportar Inventario Excel (.CSV)
+                    </button>
+                    <button type="button" class="btn-subir-fotos" onclick="restablecerInventarioInicial()">
+                        🔄 Restablecer Stock Inicial
+                    </button>
+                </div>
+            </div>
+
+            <div id="contenedor-lista-inventario" class="registros-lista-scroll"></div>
+        </div>
+    </div>
+
+    <!-- Modal Exclusivo de Registros Diarios (Administrador) -->
+    <div class="modal-confirmacion" id="modal-registros-admin" onclick="if(event.target === this) cerrarModalRegistrosAdmin()">
+        <div class="registros-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+                <div>
+                    <h3 class="serif" style="color: var(--vino-oscuro); font-size: 1.55rem;">📋 Registros Diarios de Pedidos</h3>
+                    <p style="font-size: 0.84rem; color: var(--texto-suave);">Historial completo de ventas y separaciones realizadas día a día.</p>
+                </div>
+                <button type="button" class="btn-cerrar" onclick="cerrarModalRegistrosAdmin()">✕</button>
+            </div>
+
+            <div class="registros-resumen">
+                <div class="stat-card-admin">
+                    <span>Total Registros</span>
+                    <strong id="stat-total-pedidos">0</strong>
+                </div>
+                <div class="stat-card-admin">
+                    <span>Pedidos de Hoy</span>
+                    <strong id="stat-pedidos-hoy">0</strong>
+                </div>
+                <div class="stat-card-admin">
+                    <span>Recaudación Hoy</span>
+                    <strong id="stat-monto-hoy">$0.00</strong>
+                </div>
+                <div class="stat-card-admin">
+                    <span>Acumulado General</span>
+                    <strong id="stat-monto-total">$0.00</strong>
+                </div>
+            </div>
+
+            <div class="registros-herramientas">
+                <div class="registros-filtros">
+                    <select id="filtro-fecha-registros" onchange="renderizarRegistrosAdmin()">
+                        <option value="todos">Todas las fechas</option>
+                        <option value="hoy">Solo registros de hoy</option>
+                    </select>
+                    <input type="date" id="filtro-dia-especifico" onchange="renderizarRegistrosAdmin()" title="Filtrar por día exacto">
+                    <input type="text" id="filtro-busqueda-registros" oninput="renderizarRegistrosAdmin()" placeholder="Buscar cliente, código o local...">
+                </div>
+
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button type="button" class="btn-subir-fotos" onclick="exportarRegistrosCSV()">
+                        ⬇️ Exportar Excel (.CSV)
+                    </button>
+                    <button type="button" class="btn-salir-admin" onclick="limpiarRegistrosAdmin()" style="color: #b71c1c; border-color: #ef9a9a;">
+                        🗑️ Borrar historial
+                    </button>
+                </div>
+            </div>
+
+            <div id="contenedor-lista-registros" class="registros-lista-scroll"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Factura / Comprobante Personalizado -->
+    <div class="modal-confirmacion" id="modal-ticket">
+        <div class="ticket-box">
+            <!-- Cabecera Personalizada con Logo Completo sin Recortar -->
+            <div class="factura-logo-header">
+                <div class="factura-emblema-vino">
+                    <img id="img-logo-factura" src="" alt="Logotipo Oficial El Junteñito" referrerpolicy="no-referrer">
+                </div>
+                <div class="factura-marca-titulo">Vino y Mermelada "El Junteñito"</div>
+                <div class="factura-marca-subtitulo">Tradición Artesanal • Comuna Juntas del Pacífico</div>
+                <div class="factura-ruc-info">Santa Elena, Ecuador • Comprobante Electrónico de Retiro</div>
+            </div>
+
+            <!-- Bloque de Código de Barras Dinámico -->
+            <div class="factura-barcode-wrapper">
+                <div id="contenedor-codigo-barras" style="width: 100%; display: flex; justify-content: center;"></div>
+                <div class="factura-barcode-texto" id="codigo-generado">EJ-0000</div>
+            </div>
+
+            <div id="estado-envio-box" class="estado-envio-box">
+                ✓ Factura generada y enviada al contacto de la empresa.
+            </div>
+
+            <div id="detalle-ticket" style="text-align: left; background: #faf6f8; padding: 1rem; border-radius: 14px; font-size: 0.85rem; margin-bottom: 1.2rem; line-height: 1.65; border: 1px solid rgba(114, 20, 69, 0.12);">
+            </div>
+
+            <div style="display: flex; gap: 9px; flex-direction: column;">
+                <button type="button" onclick="imprimirComprobantePDF()" class="btn-primario" style="background: var(--vino-principal); color: white; width: 100%;">
+                    🖨️ Imprimir Factura / Guardar PDF con Logo y Barras
+                </button>
+                <button type="button" onclick="descargarComprobanteTXT()" class="filtro-btn" style="width: 100%; border-color: var(--vino-principal); color: var(--vino-oscuro);">
+                    ⬇️ Descargar Respaldo (.TXT)
+                </button>
+                <a id="btn-enviar-directo" href="#" target="_blank" class="btn-primario" style="background: #25D366; color: white; text-align: center;">
+                    📲 Enviar Comprobante por WhatsApp
+                </a>
+                <button type="button" onclick="cerrarModalTicket()" class="filtro-btn" style="width: 100%;">Seguir viendo la vitrina</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Visor de Foto Ampliada -->
+    <div class="modal-confirmacion" id="modal-visor" onclick="this.classList.remove('activo')">
+        <img id="img-ampliada" class="visor-img-grande" src="" referrerpolicy="no-referrer" alt="Vista previa ampliada">
+    </div>
+
+    <!-- Notificación rápida -->
+    <div class="toast" id="toast">Producto agregado a tu pedido</div>
+
+    <footer>
+        <h3 class="serif">Vino de Ciruela "El Junteñito"</h3>
+        <p>Herencia de nuestra tierra, tradición en cada copa • ¡Disfruta lo natural!</p>
+        <p style="font-size: 0.8rem; margin-top: 1rem; opacity: 0.6;">© 2026 El Junteñito — Todos los derechos reservados.</p>
+        <span class="acceso-discreto-footer" onclick="abrirLoginAdmin()">Administración</span>
+    </footer>
+
+    <script>
+        // ==========================================
+        // CREDENCIALES DEL ADMINISTRADOR (PERSONALIZABLES)
+        // ==========================================
+        const ADMIN_CREDENCIALES = {
+            usuario: "admin",
+            clave: "Junteñito2026"
+        };
+
+        const CLAVE_STORAGE_REGISTROS = "ej_registros_pedidos_diarios_v1";
+        const CLAVE_STORAGE_INVENTARIO = "ej_inventario_productos_v1";
+        const CLAVE_STORAGE_PRODUCTOS_CUSTOM = "ej_productos_personalizados_v1";
+        let esAdminAutenticado = sessionStorage.getItem("ej_admin_auth") === "true";
+
+        // ==========================================
+        // CONFIGURACIÓN DE DATOS DE PAGO Y CONTACTO
+        // ==========================================
+        const CONFIG_PAGO = {
+            whatsappNegocio: "593994665223",
+            webhookEnvioSilencioso: "",
+            bancoNombre: "Banco Pichincha / Banco Guayaquil",
+            tipoCuenta: "Cuenta de Ahorros",
+            numeroCuenta: "2204589631",
+            titularCuenta: "El Junteñito - Producción Artesanal",
+            cedulaRuc: "0923456789",
+            numeroDeUna: "0991234567",
+            imagenQR: ""
+        };
+
+        // ==========================================
+        // ENLACES DE IMÁGENES INTEGRADOS PARA CUALQUIER DISPOSITIVO
+        // ==========================================
+        const CONFIG_IMAGENES = {
+            logoFactura: "https://yt3.ggpht.com/YBE6NaRK9ryKEQrHQmiSokYOQXXCTVy2__k1qPC2MxepFgN_fSnaqfPhSgIuO54-kiiWHK2ZP4bR=s800-c-fcrop64=1,0000095bfffff331-rw-nd-v1",
+            promo: "https://yt3.ggpht.com/788ekHnlgVaVsKLkT-ERm4YveumiSesPVj04YyMa4ghS2jhDYt_5xDeakvRLVw5hvZLMgLDMaoVT0Q=s800-c-fcrop64=1,00000b14fffff4eb-rw-nd-v1",
+            ciruela: "https://yt3.ggpht.com/Y439mPTwSZlQkyRkPjhlNaEYwDSQSoLK5Oa4JtT5dVEzsIzclGIYXzj-L5vYojOx4e_5XJYihghse6I=s270-c-fcrop64=1,3e6c0000c193ffff-rw-nd-v1",
+            botella165: "https://yt3.ggpht.com/_WfhRFaex4EBB4PSkg9HZcVOT80dnuhFq0X5wYYAFtRm9h3YkuUFeWiw0c0VhYZiPOEKTo9ys-Yj=s800-c-fcrop64=1,00002000ffffdfff-rw-nd-v1",
+            botella375: "https://yt3.ggpht.com/Xpxw2DyzgbymUzxEKdpAKzylgwactE8p0akGAiW7fi7yh94pbSprYqs6D68PxRKL0aI9zvQSCWDjA2E=s800-c-fcrop64=1,00002000ffffdfff-rw-nd-v1",
+            botella750: "https://yt3.ggpht.com/V7wkBzGrBkomsZknOfC-TzOgyOodxdKRMQPe-58kvPiC7RAvFPy0DvG5XfaV3C7EzXnYIrQAo2ZXiA=s800-c-fcrop64=1,00002000ffffdfff-rw-nd-v1",
+            mermelada: "https://yt3.ggpht.com/VWfntB2rHwN-0O2kO65V3RqDY2ZQbT5f2GWwLkEG_yBoeeZf7NK-mJuf41i33IS2CfpmpqXUMaPmp_s=s800-c-fcrop64=1,00002000ffffdfff-rw-nd-v1"
+        };
+
+        // ==========================================
+        // GENERADOR DE CÓDIGO DE BARRAS SVG Y LOGO PARA FACTURA Y PDF
+        // ==========================================
+        function generarSVGLogoVino() {
+            const urlLogo = CONFIG_IMAGENES.logoFactura;
+            const fallbackDataURI = crearIlustracionSVG("El Junteñito", "Tradición Artesanal");
+            return `
+                <div style="display:inline-flex;align-items:center;justify-content:center;max-width:220px;margin:0 auto;padding:5px;border:2px solid #d4a359;border-radius:14px;background:#ffffff;box-shadow:0 4px 12px rgba(74,14,46,0.18);">
+                    <img src="${urlLogo}" alt="Logo El Junteñito" referrerpolicy="no-referrer"
+                         onerror="this.onerror=null;this.src='${fallbackDataURI}';"
+                         style="width:100%;height:auto;max-height:110px;object-fit:contain;display:block;border-radius:9px;">
+                </div>
+            `.trim();
+        }
+
+        function generarCodigoBarrasSVG(textoCodigo) {
+            const limpia = String(textoCodigo || "EJ-0000").toUpperCase();
+            const guardStart = [2, 1, 1, 2, 3, 2];
+            const guardEnd = [2, 3, 3, 1, 1, 1, 2];
+            let modulos = [...guardStart];
+
+            for (let i = 0; i < limpia.length; i++) {
+                const code = limpia.charCodeAt(i);
+                const w1 = ((code * 3 + i) % 3) + 1;
+                const s1 = ((code + i * 2) % 2) + 1;
+                const w2 = ((code * 5 + i) % 3) + 1;
+                const s2 = ((code * 7 + i) % 2) + 1;
+                const w3 = ((code + i) % 2) + 1;
+                const s3 = 11 - (w1 + s1 + w2 + s2 + w3);
+                modulos.push(w1, s1, w2, s2, w3, Math.max(1, s3));
+            }
+            modulos = modulos.concat(guardEnd);
+
+            const totalAncho = modulos.reduce((a, b) => a + b, 0);
+            let x = 0;
+            let rects = "";
+
+            modulos.forEach((ancho, idx) => {
+                if (idx % 2 === 0) {
+                    rects += `<rect x="${x}" y="0" width="${ancho}" height="52" fill="#1d0d15"/>`;
+                }
+                x += ancho;
+            });
+
+            return `
+                <svg class="factura-barcode-svg" viewBox="0 0 ${totalAncho} 52" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Código de barras ${limpia}">
+                    ${rects}
+                </svg>
+            `.trim();
+        }
+
+        function crearIlustracionSVG(titulo, subtitulo, acento = "#d4a359") {
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+                    <defs>
+                        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#4a0e2e"/>
+                            <stop offset="100%" stop-color="#721445"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="600" height="600" fill="url(#bg)"/>
+                    <circle cx="300" cy="235" r="115" fill="rgba(255,255,255,0.08)" stroke="${acento}" stroke-width="4"/>
+                    <ellipse cx="280" cy="235" rx="46" ry="56" fill="#8e1b54" stroke="${acento}" stroke-width="3"/>
+                    <ellipse cx="328" cy="245" rx="42" ry="52" fill="#68103c" stroke="${acento}" stroke-width="3"/>
+                    <path d="M300 175 Q325 140 355 155 Q335 182 300 175 Z" fill="#4caf50"/>
+                    <rect x="80" y="385" width="440" height="125" rx="22" fill="rgba(0,0,0,0.28)" stroke="${acento}" stroke-width="2"/>
+                    <text x="300" y="438" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="28" font-weight="bold">${titulo}</text>
+                    <text x="300" y="478" text-anchor="middle" fill="${acento}" font-family="Arial, sans-serif" font-size="19">${subtitulo}</text>
+                </svg>
+            `.trim();
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        const FALLBACKS_INTEGRADOS = {
+            logoFactura: crearIlustracionSVG("El Junteñito", "Tradición Artesanal"),
+            promo: crearIlustracionSVG("El Junteñito", "Promo 2 x $5 (165 ml) • 375 ml • 750 ml"),
+            ciruela: crearIlustracionSVG("Ciruela Natural", "Cosecha artesanal seleccionada"),
+            botella165: crearIlustracionSVG("Botella 165 ml", "Vino Artesanal • Malla Protectora"),
+            botella375: crearIlustracionSVG("Botella 375 ml", "Vino Artesanal • Presentación Media"),
+            botella750: crearIlustracionSVG("Botella 750 ml", "Vino Artesanal • Clásica Familiar"),
+            mermelada: crearIlustracionSVG("Mermelada Ciruela", "Conserva 100% Natural Sellada"),
+            personalizado: crearIlustracionSVG("El Junteñito", "Producto Artesanal Seleccionado")
+        };
+
+        let fotoHeroPromo = CONFIG_IMAGENES.promo || FALLBACKS_INTEGRADOS.promo;
+        let fotoCiruela = CONFIG_IMAGENES.ciruela || FALLBACKS_INTEGRADOS.ciruela;
+
+        const imagenes = {
+            botella165: CONFIG_IMAGENES.botella165 || FALLBACKS_INTEGRADOS.botella165,
+            botella375: CONFIG_IMAGENES.botella375 || FALLBACKS_INTEGRADOS.botella375,
+            botella750: CONFIG_IMAGENES.botella750 || FALLBACKS_INTEGRADOS.botella750,
+            mermelada: CONFIG_IMAGENES.mermelada || FALLBACKS_INTEGRADOS.mermelada
+        };
+
+        const PRODUCTOS_BASE = [
+            {
+                id: 1,
+                codigoProducto: "PRD-01",
+                nombre: "Vino de Ciruela — Botella 165 ml",
+                categoria: "vino",
+                categoriaTexto: "Vino Artesanal • Personal",
+                precio: 3.00,
+                oferta: "2 por $5.00",
+                descripcion: "Presentación personal de 165 ml con malla protectora y sello dorado. Ideal para degustación o eventos.",
+                claveFoto: "botella165",
+                esPersonalizado: false
+            },
+            {
+                id: 2,
+                codigoProducto: "PRD-02",
+                nombre: "Vino de Ciruela — Botella 375 ml",
+                categoria: "vino",
+                categoriaTexto: "Vino Artesanal • Media",
+                precio: 5.00,
+                oferta: null,
+                descripcion: "Botella mediana de 375 ml. Equilibrio perfecto entre dulzor natural y cuerpo afrutado de ciruela madura.",
+                claveFoto: "botella375",
+                esPersonalizado: false
+            },
+            {
+                id: 3,
+                codigoProducto: "PRD-03",
+                nombre: "Vino de Ciruela — Botella 750 ml",
+                categoria: "vino",
+                categoriaTexto: "Vino Artesanal • Familiar",
+                precio: 10.00,
+                oferta: "Más Vendido",
+                descripcion: "Nuestra botella clásica de 750 ml vestida con malla artesanal. Perfecta para celebraciones y obsequios.",
+                claveFoto: "botella750",
+                esPersonalizado: false
+            },
+            {
+                id: 4,
+                codigoProducto: "PRD-04",
+                nombre: "Mermelada Artesanal de Ciruela",
+                categoria: "mermelada",
+                categoriaTexto: "Conserva Natural",
+                precio: 3.50,
+                oferta: null,
+                descripcion: "Elaborada con pulpa 100% natural de ciruela, sin conservantes artificiales. Presentación sellada lista para disfrutar.",
+                claveFoto: "mermelada",
+                esPersonalizado: false
+            }
+        ];
+
+        function obtenerProductosPersonalizados() {
+            try {
+                const raw = localStorage.getItem(CLAVE_STORAGE_PRODUCTOS_CUSTOM);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function obtenerTodosLosProductos() {
+            return [...PRODUCTOS_BASE, ...obtenerProductosPersonalizados()];
+        }
+
+        // ==========================================
+        // GESTIÓN DE INVENTARIO EN TIEMPO REAL
+        // ==========================================
+        const STOCK_INICIAL_DEFAULT = {
+            1: 24, // Botella 165 ml
+            2: 18, // Botella 375 ml
+            3: 15, // Botella 750 ml
+            4: 20  // Mermelada artesanal
+        };
+
+        function obtenerInventarioActual() {
+            try {
+                const raw = localStorage.getItem(CLAVE_STORAGE_INVENTARIO);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return { ...STOCK_INICIAL_DEFAULT, ...parsed };
+                }
+            } catch (e) {}
+            localStorage.setItem(CLAVE_STORAGE_INVENTARIO, JSON.stringify(STOCK_INICIAL_DEFAULT));
+            return { ...STOCK_INICIAL_DEFAULT };
+        }
+
+        function guardarInventario(nuevoInventario) {
+            localStorage.setItem(CLAVE_STORAGE_INVENTARIO, JSON.stringify(nuevoInventario));
+            sincronizarTodoInventarioUI();
+        }
+
+        function obtenerStockProducto(idProducto) {
+            const inv = obtenerInventarioActual();
+            return Math.max(0, parseInt(inv[idProducto], 10) || 0);
+        }
+
+        function obtenerStockDisponibleEnVivo(idProducto) {
+            const stockBodega = obtenerStockProducto(idProducto);
+            const itemCarrito = carrito.find(c => c.id === idProducto);
+            const enCarrito = itemCarrito ? itemCarrito.cantidad : 0;
+            return Math.max(0, stockBodega - enCarrito);
+        }
+
+        function sincronizarTodoInventarioUI() {
+            const inv = obtenerInventarioActual();
+            const listaProductos = obtenerTodosLosProductos();
+            const totalUnidades = listaProductos.reduce((acc, prod) => acc + (parseInt(inv[prod.id], 10) || 0), 0);
+
+            const badgeInv = document.getElementById("contador-inventario-nav");
+            if (badgeInv) {
+                badgeInv.textContent = totalUnidades;
+            }
+
+            let huboAjusteCarrito = false;
+            carrito = carrito.map(item => {
+                const existeProd = listaProductos.find(p => p.id === item.id);
+                if (!existeProd) {
+                    huboAjusteCarrito = true;
+                    return { ...item, cantidad: 0 };
+                }
+                const maxStock = obtenerStockProducto(item.id);
+                if (item.cantidad > maxStock) {
+                    huboAjusteCarrito = true;
+                    return { ...item, cantidad: maxStock };
+                }
+                return item;
+            }).filter(item => item.cantidad > 0);
+
+            if (huboAjusteCarrito) {
+                mostrarToast("⚠️ Se ajustó tu carrito según el stock disponible");
+            }
+
+            const btnPromoHero = document.getElementById("btn-promo-hero");
+            if (btnPromoHero) {
+                const stockLibre165 = obtenerStockDisponibleEnVivo(1);
+                if (stockLibre165 < 2) {
+                    btnPromoHero.disabled = true;
+                    btnPromoHero.style.opacity = "0.65";
+                    btnPromoHero.style.cursor = "not-allowed";
+                    btnPromoHero.textContent = stockLibre165 === 0
+                        ? "Sin stock disponible de 165 ml"
+                        : "Solo queda 1 unidad disponible de 165 ml";
+                } else {
+                    btnPromoHero.disabled = false;
+                    btnPromoHero.style.opacity = "1";
+                    btnPromoHero.style.cursor = "pointer";
+                    btnPromoHero.textContent = `+ Aprovechar Promo 2 botellas de 165 ml por $5 (${stockLibre165} disp.)`;
+                }
+            }
+
+            renderizarProductos(filtroActual);
+            actualizarCarritoUI();
+
+            if (esAdminAutenticado && document.getElementById("modal-inventario-admin").classList.contains("activo")) {
+                renderizarInventarioAdmin();
+            }
+        }
+
+        window.addEventListener("storage", function (e) {
+            if (e.key === CLAVE_STORAGE_INVENTARIO || e.key === CLAVE_STORAGE_PRODUCTOS_CUSTOM) {
+                sincronizarTodoInventarioUI();
+            }
+            if (e.key === CLAVE_STORAGE_REGISTROS) {
+                actualizarContadorRegistrosNav();
+                if (esAdminAutenticado && document.getElementById("modal-registros-admin").classList.contains("activo")) {
+                    renderizarRegistrosAdmin();
+                }
+            }
+        });
+
+        // ==========================================
+        // MODAL "+ INGRESAR NUEVO PRODUCTO"
+        // ==========================================
+        function abrirModalAgregarProducto() {
+            if (!esAdminAutenticado) {
+                abrirLoginAdmin();
+                return;
+            }
+            const listaActual = obtenerTodosLosProductos();
+            const siguienteNumero = String(listaActual.length + 1).padStart(2, '0');
+            document.getElementById("form-nuevo-producto").reset();
+            document.getElementById("nuevo-prod-codigo").value = `PRD-${siguienteNumero}`;
+            document.getElementById("modal-agregar-producto").classList.add("activo");
+            setTimeout(() => document.getElementById("nuevo-prod-nombre").focus(), 100);
+        }
+
+        function cerrarModalAgregarProducto() {
+            document.getElementById("modal-agregar-producto").classList.remove("activo");
+        }
+
+        function guardarNuevoProducto(e) {
+            e.preventDefault();
+            if (!esAdminAutenticado) {
+                abrirLoginAdmin();
+                return;
+            }
+
+            const codigoProducto = document.getElementById("nuevo-prod-codigo").value.trim().toUpperCase();
+            const nombre = document.getElementById("nuevo-prod-nombre").value.trim();
+            const categoria = document.getElementById("nuevo-prod-categoria").value;
+            const precio = parseFloat(document.getElementById("nuevo-prod-precio").value);
+            const stockInicial = Math.max(0, parseInt(document.getElementById("nuevo-prod-stock").value, 10) || 0);
+            const urlImagen = document.getElementById("nuevo-prod-url").value.trim();
+            const etiqueta = document.getElementById("nuevo-prod-etiqueta").value.trim();
+            const descripcion = document.getElementById("nuevo-prod-descripcion").value.trim();
+
+            if (!nombre || isNaN(precio) || precio <= 0) {
+                mostrarToast("⚠️ Verifica el nombre y el precio del producto");
+                return;
+            }
+
+            const nuevoId = Date.now();
+            const categoriaTexto = categoria === "vino"
+                ? `Vino Artesanal • ${codigoProducto}`
+                : `Conserva Natural • ${codigoProducto}`;
+
+            const nuevoProducto = {
+                id: nuevoId,
+                codigoProducto,
+                nombre,
+                categoria,
+                categoriaTexto,
+                precio: Number(precio.toFixed(2)),
+                oferta: etiqueta || null,
+                descripcion,
+                urlImagenPersonalizada: urlImagen || "",
+                claveFoto: "personalizado",
+                esPersonalizado: true
+            };
+
+            const personalizados = obtenerProductosPersonalizados();
+            personalizados.push(nuevoProducto);
+            localStorage.setItem(CLAVE_STORAGE_PRODUCTOS_CUSTOM, JSON.stringify(personalizados));
+
+            const inv = obtenerInventarioActual();
+            inv[nuevoId] = stockInicial;
+            guardarInventario(inv);
+
+            cerrarModalAgregarProducto();
+            mostrarToast(`✓ Producto "${nombre}" publicado en la vitrina`);
+        }
+
+        function eliminarProductoPersonalizado(idProducto) {
+            if (!esAdminAutenticado) return;
+            if (!confirm("¿Deseas eliminar este producto agregado del catálogo?")) return;
+
+            const personalizados = obtenerProductosPersonalizados().filter(p => p.id !== idProducto);
+            localStorage.setItem(CLAVE_STORAGE_PRODUCTOS_CUSTOM, JSON.stringify(personalizados));
+
+            const inv = obtenerInventarioActual();
+            delete inv[idProducto];
+            guardarInventario(inv);
+
+            mostrarToast("🗑️ Producto eliminado del catálogo");
+        }
+
+        // ==========================================
+        // ADMINISTRACIÓN DE INVENTARIO Y EXPORTACIÓN EXCEL
+        // ==========================================
+        function abrirModalInventarioAdmin() {
+            if (!esAdminAutenticado) {
+                abrirLoginAdmin();
+                return;
+            }
+            renderizarInventarioAdmin();
+            document.getElementById("modal-inventario-admin").classList.add("activo");
+        }
+
+        function cerrarModalInventarioAdmin() {
+            document.getElementById("modal-inventario-admin").classList.remove("activo");
+        }
+
+        function ajustarStockAdmin(idProducto, delta) {
+            if (!esAdminAutenticado) return;
+            const inv = obtenerInventarioActual();
+            const actual = parseInt(inv[idProducto], 10) || 0;
+            inv[idProducto] = Math.max(0, actual + delta);
+            guardarInventario(inv);
+            mostrarToast(`✓ Stock actualizado (${inv[idProducto]} uds.)`);
+        }
+
+        function establecerStockExactoAdmin(idProducto, valorInput) {
+            if (!esAdminAutenticado) return;
+            const cantidad = Math.max(0, parseInt(valorInput, 10) || 0);
+            const inv = obtenerInventarioActual();
+            inv[idProducto] = cantidad;
+            guardarInventario(inv);
+            mostrarToast(`✓ Stock fijado en ${cantidad} unidades`);
+        }
+
+        function restablecerInventarioInicial() {
+            if (!esAdminAutenticado) return;
+            if (!confirm("¿Restablecer las cantidades del inventario base a sus valores iniciales?")) return;
+            const invActual = obtenerInventarioActual();
+            const actualizado = { ...invActual, ...STOCK_INICIAL_DEFAULT };
+            guardarInventario(actualizado);
+            mostrarToast("🔄 Inventario inicial restablecido");
+        }
+
+        function exportarInventarioExcel() {
+            if (!esAdminAutenticado) return;
+            const listaProductos = obtenerTodosLosProductos();
+            const inv = obtenerInventarioActual();
+
+            if (listaProductos.length === 0) {
+                mostrarToast("No hay productos en inventario para exportar");
+                return;
+            }
+
+            const encabezados = [
+                "Codigo_Producto",
+                "Nombre_Producto",
+                "Categoria",
+                "Precio_Unitario_USD",
+                "Stock_Disponible_Unidades",
+                "Valor_Total_Inventario_USD",
+                "Estado_Stock"
+            ];
+
+            let sumaUnidades = 0;
+            let sumaValor = 0;
+
+            const filas = listaProductos.map((prod, idx) => {
+                const stock = Math.max(0, parseInt(inv[prod.id], 10) || 0);
+                const valorTotal = stock * prod.precio;
+                sumaUnidades += stock;
+                sumaValor += valorTotal;
+
+                const codigo = prod.codigoProducto || `PRD-0${idx + 1}`;
+                const nombreCat = prod.categoria === "vino" ? "Vinos de Ciruela" : "Mermeladas y Conservas";
+                const estado = stock === 0 ? "AGOTADO" : (stock <= 5 ? "STOCK BAJO" : "DISPONIBLE");
+
+                return [
+                    codigo,
+                    prod.nombre,
+                    nombreCat,
+                    prod.precio.toFixed(2),
+                    stock,
+                    valorTotal.toFixed(2),
+                    estado
+                ].map(campo => `"${String(campo).replace(/"/g, '""')}"`).join(",");
+            });
+
+            filas.push([
+                "TOTAL",
+                "RESUMEN GENERAL DE INVENTARIO",
+                "",
+                "",
+                sumaUnidades,
+                sumaValor.toFixed(2),
+                ""
+            ].map(campo => `"${String(campo).replace(/"/g, '""')}"`).join(","));
+
+            const csv = "\uFEFF" + [encabezados.join(","), ...filas].join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const enlace = document.createElement("a");
+            enlace.href = url;
+            enlace.download = `Inventario_El_Juntenito_${obtenerFechaISOActual()}.csv`;
+            document.body.appendChild(enlace);
+            enlace.click();
+            document.body.removeChild(enlace);
+            URL.revokeObjectURL(url);
+            mostrarToast("✓ Inventario exportado a Excel (.CSV)");
+        }
+
+        function renderizarInventarioAdmin() {
+            if (!esAdminAutenticado) return;
+            const inv = obtenerInventarioActual();
+            const listaProductos = obtenerTodosLosProductos();
+
+            let totalUnidades = 0;
+            let valorTotal = 0;
+            let conteoBajo = 0;
+            let conteoAgotados = 0;
+
+            const htmlItems = listaProductos.map((prod, idx) => {
+                const stock = Math.max(0, parseInt(inv[prod.id], 10) || 0);
+                totalUnidades += stock;
+                valorTotal += stock * prod.precio;
+                if (stock === 0) conteoAgotados++;
+                else if (stock <= 5) conteoBajo++;
+
+                const srcFoto = obtenerSrcProducto(prod);
+                const fallbackSeguro = crearIlustracionSVG(prod.nombre, prod.categoriaTexto);
+                const codigoVisible = prod.codigoProducto || `PRD-0${idx + 1}`;
+
+                let estadoBadge = `<span class="badge-stock disponible" style="margin:0;"><span class="punto-stock"></span>En stock</span>`;
+                if (stock === 0) {
+                    estadoBadge = `<span class="badge-stock agotado" style="margin:0;"><span class="punto-stock"></span>Agotado</span>`;
+                } else if (stock <= 5) {
+                    estadoBadge = `<span class="badge-stock bajo" style="margin:0;"><span class="punto-stock"></span>Stock bajo</span>`;
+                }
+
+                const btnEliminar = prod.esPersonalizado
+                    ? `<button type="button" class="btn-eliminar-prod-admin" onclick="eliminarProductoPersonalizado(${prod.id})" title="Eliminar producto del catálogo">🗑️</button>`
+                    : '';
+
+                return `
+                    <div class="inventario-item-admin">
+                        <div class="inventario-prod-info">
+                            <img src="${srcFoto}" alt="${prod.nombre}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackSeguro}';">
+                            <div>
+                                <span style="font-size: 0.72rem; font-weight: 800; color: var(--vino-brillante); text-transform: uppercase;">${codigoVisible}</span>
+                                <strong style="color: var(--vino-oscuro); display: block; font-size: 0.95rem;">${prod.nombre}</strong>
+                                <span style="font-size: 0.8rem; color: var(--texto-suave); display: block; margin-bottom: 4px;">
+                                    Precio unitario: <strong>$${prod.precio.toFixed(2)}</strong> • Valor en stock: <strong>$${(stock * prod.precio).toFixed(2)}</strong>
+                                </span>
+                                ${estadoBadge}
+                            </div>
+                        </div>
+
+                        <div class="inventario-controles-stock">
+                            <button type="button" class="btn-stock-ajuste" onclick="ajustarStockAdmin(${prod.id}, -1)" title="Restar 1">-1</button>
+                            <input type="number" min="0" class="input-stock-admin" value="${stock}" onchange="establecerStockExactoAdmin(${prod.id}, this.value)" aria-label="Stock de ${prod.nombre}">
+                            <button type="button" class="btn-stock-ajuste" onclick="ajustarStockAdmin(${prod.id}, 1)" title="Sumar 1">+1</button>
+                            <button type="button" class="btn-stock-ajuste" onclick="ajustarStockAdmin(${prod.id}, 5)" title="Sumar 5">+5</button>
+                            <button type="button" class="btn-stock-ajuste" onclick="ajustarStockAdmin(${prod.id}, 10)" title="Sumar 10">+10</button>
+                            ${btnEliminar}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("inv-stat-unidades").textContent = totalUnidades;
+            document.getElementById("inv-stat-valor").textContent = `$${valorTotal.toFixed(2)}`;
+            document.getElementById("inv-stat-bajo").textContent = conteoBajo;
+            document.getElementById("inv-stat-agotados").textContent = conteoAgotados;
+            document.getElementById("contenedor-lista-inventario").innerHTML = htmlItems;
+        }
+
+        // ==========================================
+        // REGISTROS DIARIOS Y SESIÓN ADMINISTRADOR
+        // ==========================================
+        function obtenerFechaISOActual() {
+            const hoy = new Date();
+            const anio = hoy.getFullYear();
+            const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+            const dia = String(hoy.getDate()).padStart(2, '0');
+            return `${anio}-${mes}-${dia}`;
+        }
+
+        function obtenerRegistrosGuardados() {
+            try {
+                const raw = localStorage.getItem(CLAVE_STORAGE_REGISTROS);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function guardarNuevoRegistroPedido(registro) {
+            const lista = obtenerRegistrosGuardados();
+            lista.unshift(registro);
+            localStorage.setItem(CLAVE_STORAGE_REGISTROS, JSON.stringify(lista));
+            actualizarContadorRegistrosNav();
+        }
+
+        function actualizarContadorRegistrosNav() {
+            const badge = document.getElementById("contador-registros-nav");
+            if (badge) {
+                badge.textContent = obtenerRegistrosGuardados().length;
+            }
+        }
+
+        function actualizarEstadoAdminUI() {
+            const controles = document.getElementById("controles-admin");
+            if (esAdminAutenticado) {
+                controles.classList.add("activo");
+                actualizarContadorRegistrosNav();
+                sincronizarTodoInventarioUI();
+            } else {
+                controles.classList.remove("activo");
+                cerrarModalRegistrosAdmin();
+                cerrarModalInventarioAdmin();
+                cerrarModalAgregarProducto();
+            }
+        }
+
+        function abrirLoginAdmin() {
+            if (esAdminAutenticado) {
+                mostrarToast("✓ Sesión de administrador ya activa");
+                return;
+            }
+            document.getElementById("mensaje-error-admin").style.display = "none";
+            document.getElementById("admin-usuario").value = "";
+            document.getElementById("admin-clave").value = "";
+            document.getElementById("modal-login-admin").classList.add("activo");
+            setTimeout(() => document.getElementById("admin-usuario").focus(), 100);
+        }
+
+        function cerrarLoginAdmin() {
+            document.getElementById("modal-login-admin").classList.remove("activo");
+        }
+
+        function validarCredencialesAdmin(e) {
+            e.preventDefault();
+            const usuarioIngresado = document.getElementById("admin-usuario").value.trim();
+            const claveIngresada = document.getElementById("admin-clave").value;
+            const boxError = document.getElementById("mensaje-error-admin");
+
+            if (usuarioIngresado === ADMIN_CREDENCIALES.usuario && claveIngresada === ADMIN_CREDENCIALES.clave) {
+                esAdminAutenticado = true;
+                sessionStorage.setItem("ej_admin_auth", "true");
+                actualizarEstadoAdminUI();
+                cerrarLoginAdmin();
+                mostrarToast("🔓 Acceso concedido: Modo Administrador activo");
+            } else {
+                boxError.style.display = "block";
+            }
+        }
+
+        function cerrarSesionAdmin() {
+            esAdminAutenticado = false;
+            sessionStorage.removeItem("ej_admin_auth");
+            actualizarEstadoAdminUI();
+            mostrarToast("🔒 Sesión de administrador cerrada");
+        }
+
+        function abrirModalRegistrosAdmin() {
+            if (!esAdminAutenticado) {
+                abrirLoginAdmin();
+                return;
+            }
+            document.getElementById("filtro-dia-especifico").value = "";
+            renderizarRegistrosAdmin();
+            document.getElementById("modal-registros-admin").classList.add("activo");
+        }
+
+        function cerrarModalRegistrosAdmin() {
+            document.getElementById("modal-registros-admin").classList.remove("activo");
+        }
+
+        function renderizarRegistrosAdmin() {
+            if (!esAdminAutenticado) return;
+
+            const registros = obtenerRegistrosGuardados();
+            const hoyISO = obtenerFechaISOActual();
+            const modoFecha = document.getElementById("filtro-fecha-registros").value;
+            const diaEspecifico = document.getElementById("filtro-dia-especifico").value;
+            const textoBusqueda = document.getElementById("filtro-busqueda-registros").value.trim().toLowerCase();
+
+            const registrosHoy = registros.filter(r => r.fechaISO === hoyISO);
+            const montoHoy = registrosHoy.reduce((acc, r) => acc + (parseFloat(r.totalNumerico) || 0), 0);
+            const montoTotal = registros.reduce((acc, r) => acc + (parseFloat(r.totalNumerico) || 0), 0);
+
+            document.getElementById("stat-total-pedidos").textContent = registros.length;
+            document.getElementById("stat-pedidos-hoy").textContent = registrosHoy.length;
+            document.getElementById("stat-monto-hoy").textContent = `$${montoHoy.toFixed(2)}`;
+            document.getElementById("stat-monto-total").textContent = `$${montoTotal.toFixed(2)}`;
+
+            const filtrados = registros.filter(r => {
+                if (diaEspecifico && r.fechaISO !== diaEspecifico) return false;
+                if (!diaEspecifico && modoFecha === "hoy" && r.fechaISO !== hoyISO) return false;
+                if (textoBusqueda) {
+                    const bloque = `${r.codigo} ${r.nombre} ${r.telefono} ${r.local} ${r.textoMetodo}`.toLowerCase();
+                    if (!bloque.includes(textoBusqueda)) return false;
+                }
+                return true;
+            });
+
+            const contenedor = document.getElementById("contenedor-lista-registros");
+
+            if (filtrados.length === 0) {
+                contenedor.innerHTML = `
+                    <div style="text-align: center; padding: 2.5rem 1rem; color: var(--texto-suave);">
+                        <div style="font-size: 2.4rem; margin-bottom: 0.5rem;">📂</div>
+                        <p>No hay registros de pedidos guardados con el filtro seleccionado.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            contenedor.innerHTML = filtrados.map(r => {
+                const productosTxt = (r.itemsLista || [])
+                    .map(i => `${i.cantidad}x ${i.nombre} ($${(i.precio * i.cantidad).toFixed(2)})`)
+                    .join(" • ");
+
+                return `
+                    <div class="registro-item-card">
+                        <div class="registro-cabecera">
+                            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                <span class="registro-codigo-tag">${r.codigo}</span>
+                                <strong style="color: var(--vino-oscuro);">${r.nombre}</strong>
+                                <span style="color: var(--texto-suave); font-size: 0.82rem;">(${r.telefono})</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 0.8rem; color: var(--texto-suave);">🕒 ${r.fechaHora}</span>
+                                <strong style="color: var(--verde-exito); font-size: 1rem;">${r.total}</strong>
+                            </div>
+                        </div>
+                        <div class="registro-detalle-grid">
+                            <div><strong>Local de retiro:</strong> ${r.local}</div>
+                            <div><strong>Forma de pago:</strong> ${r.textoMetodo}</div>
+                            <div><strong>Estado:</strong> ${r.estadoPagoLimpio}</div>
+                        </div>
+                        <div class="registro-productos-lista">
+                            <strong>Productos:</strong> ${productosTxt}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function exportarRegistrosCSV() {
+            if (!esAdminAutenticado) return;
+            const registros = obtenerRegistrosGuardados();
+            if (registros.length === 0) {
+                mostrarToast("No hay registros para exportar");
+                return;
+            }
+
+            const encabezados = ["Codigo", "Fecha_Hora", "Cliente", "Telefono", "Local_Retiro", "Forma_Pago", "Estado_Pago", "Productos", "Total"];
+            const filas = registros.map(r => {
+                const prods = (r.itemsLista || []).map(i => `${i.cantidad}x ${i.nombre}`).join(" | ");
+                return [
+                    r.codigo,
+                    r.fechaHora,
+                    r.nombre,
+                    r.telefono,
+                    r.local,
+                    r.textoMetodo,
+                    r.estadoPagoLimpio,
+                    prods,
+                    r.total
+                ].map(campo => `"${String(campo || "").replace(/"/g, '""')}"`).join(",");
+            });
+
+            const csv = "\uFEFF" + [encabezados.join(","), ...filas].join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `Registros_Pedidos_El_Juntenito_${obtenerFechaISOActual()}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            mostrarToast("✓ Archivo Excel (.CSV) descargado");
+        }
+
+        function limpiarRegistrosAdmin() {
+            if (!esAdminAutenticado) return;
+            if (!confirm("¿Seguro que deseas borrar todos los registros guardados en este dispositivo?")) return;
+            localStorage.removeItem(CLAVE_STORAGE_REGISTROS);
+            actualizarContadorRegistrosNav();
+            renderizarRegistrosAdmin();
+            mostrarToast("🗑️ Historial de registros eliminado");
+        }
+
+        document.addEventListener("keydown", function (e) {
+            if (e.ctrlKey && e.shiftKey && e.key.toUpperCase() === "A") {
+                e.preventDefault();
+                abrirLoginAdmin();
+            }
+        });
+
+        let carrito = [];
+        let filtroActual = 'todos';
+        let ultimoComprobanteData = null;
+
+        function aplicarRespaldoImagen(imgElemento, claveFallback) {
+            if (!imgElemento) return;
+            imgElemento.onerror = function () {
+                this.onerror = null;
+                this.src = FALLBACKS_INTEGRADOS[claveFallback] || FALLBACKS_INTEGRADOS.promo;
+            };
+        }
+
+        function sincronizarImagenesFijas() {
+            const logoFacturaImg = document.getElementById('img-logo-factura');
+            const heroImg = document.getElementById('img-hero-promo');
+            const ciruelaImg = document.getElementById('img-beneficio-ciruela');
+            const gal165 = document.getElementById('img-gal-165');
+            const gal375 = document.getElementById('img-gal-375');
+            const gal750 = document.getElementById('img-gal-750');
+            const galMermelada = document.getElementById('img-gal-mermelada');
+
+            aplicarRespaldoImagen(logoFacturaImg, 'logoFactura');
+            aplicarRespaldoImagen(heroImg, 'promo');
+            aplicarRespaldoImagen(ciruelaImg, 'ciruela');
+            aplicarRespaldoImagen(gal165, 'botella165');
+            aplicarRespaldoImagen(gal375, 'botella375');
+            aplicarRespaldoImagen(gal750, 'botella750');
+            aplicarRespaldoImagen(galMermelada, 'mermelada');
+
+            if (logoFacturaImg) logoFacturaImg.src = CONFIG_IMAGENES.logoFactura;
+            heroImg.src = fotoHeroPromo;
+            ciruelaImg.src = fotoCiruela;
+            gal165.src = imagenes.botella165;
+            gal375.src = imagenes.botella375;
+            gal750.src = imagenes.botella750;
+            galMermelada.src = imagenes.mermelada;
+        }
+
+        function obtenerSrcProducto(prod) {
+            if (prod.urlImagenPersonalizada) {
+                return prod.urlImagenPersonalizada;
+            }
+            if (imagenes[prod.claveFoto]) {
+                return imagenes[prod.claveFoto];
+            }
+            return crearIlustracionSVG(prod.nombre, prod.categoriaTexto);
+        }
+
+        function renderizarProductos(filtro = 'todos') {
+            filtroActual = filtro;
+            const contenedor = document.getElementById('contenedor-productos');
+            contenedor.innerHTML = '';
+
+            const listaProductos = obtenerTodosLosProductos();
+            const filtrados = filtro === 'todos' 
+                ? listaProductos 
+                : listaProductos.filter(p => p.categoria === filtro);
+
+            filtrados.forEach(prod => {
+                const srcFoto = obtenerSrcProducto(prod);
+                const fallbackSeguro = crearIlustracionSVG(prod.nombre, prod.categoriaTexto);
+                const stockBodega = obtenerStockProducto(prod.id);
+                const itemEnCarrito = carrito.find(c => c.id === prod.id);
+                const cantidadEnCarrito = itemEnCarrito ? itemEnCarrito.cantidad : 0;
+                const stockVisibleTiempoReal = Math.max(0, stockBodega - cantidadEnCarrito);
+
+                const badgeHTML = prod.oferta ? `<span class="etiqueta-oferta">${prod.oferta}</span>` : '';
+
+                let stockHTML = '';
+                if (stockBodega === 0) {
+                    stockHTML = `<div class="badge-stock agotado"><span class="punto-stock"></span>Agotado (0 disponibles)</div>`;
+                } else if (stockVisibleTiempoReal === 0) {
+                    stockHTML = `<div class="badge-stock agotado"><span class="punto-stock"></span>0 disponibles (${cantidadEnCarrito} en tu carrito)</div>`;
+                } else if (stockVisibleTiempoReal <= 5) {
+                    stockHTML = `<div class="badge-stock bajo"><span class="punto-stock"></span>¡Quedan ${stockVisibleTiempoReal} disponibles!${cantidadEnCarrito > 0 ? ` (${cantidadEnCarrito} en carrito)` : ''}</div>`;
+                } else {
+                    stockHTML = `<div class="badge-stock disponible"><span class="punto-stock"></span>Stock disponible: ${stockVisibleTiempoReal} uds.${cantidadEnCarrito > 0 ? ` (${cantidadEnCarrito} en carrito)` : ''}</div>`;
+                }
+
+                const deshabilitado = stockVisibleTiempoReal <= 0;
+                const textoBoton = stockBodega === 0
+                    ? "Agotado"
+                    : (stockVisibleTiempoReal <= 0 ? "Límite alcanzado" : "+ Agregar");
+
+                const card = `
+                    <article class="producto-card ${stockVisibleTiempoReal === 0 ? 'agotado-card' : ''}">
+                        ${badgeHTML}
+                        <div class="producto-imagen" onclick="verImagenGrande(this.querySelector('img').src)">
+                            <img src="${srcFoto}" alt="${prod.nombre}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackSeguro}';">
+                            <button type="button" class="btn-zoom">🔍 Ampliar foto</button>
+                        </div>
+                        <div class="producto-info">
+                            <span class="producto-categoria">${prod.categoriaTexto}</span>
+                            <h3 class="producto-titulo serif">${prod.nombre}</h3>
+                            <p class="producto-desc">${prod.descripcion}</p>
+                            ${stockHTML}
+                            <div class="producto-footer">
+                                <div class="precio">
+                                    $${prod.precio.toFixed(2)}
+                                    <small>Precio unitario</small>
+                                </div>
+                                <button class="btn-agregar" ${deshabilitado ? 'disabled' : ''} onclick="agregarAlCarrito(${prod.id})">
+                                    ${textoBoton}
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+                contenedor.innerHTML += card;
+            });
+        }
+
+        function verImagenGrande(src) {
+            document.getElementById('img-ampliada').src = src;
+            document.getElementById('modal-visor').classList.add('activo');
+        }
+
+        function filtrarProductos(categoria, boton) {
+            document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
+            boton.classList.add('activo');
+            renderizarProductos(categoria);
+        }
+
+        function agregarAlCarrito(id, cantidad = 1) {
+            const listaProductos = obtenerTodosLosProductos();
+            const producto = listaProductos.find(p => p.id === id);
+            if (!producto) return;
+
+            const stockBodega = obtenerStockProducto(id);
+            const existente = carrito.find(item => item.id === id);
+            const cantidadActual = existente ? existente.cantidad : 0;
+
+            if (stockBodega <= 0) {
+                mostrarToast(`❌ ${producto.nombre} está agotado`);
+                return;
+            }
+
+            if (cantidadActual + cantidad > stockBodega) {
+                mostrarToast(`⚠️ Solo quedan ${stockBodega - cantidadActual} unidades disponibles`);
+                return;
+            }
+
+            if (existente) {
+                existente.cantidad += cantidad;
+            } else {
+                carrito.push({ ...producto, cantidad });
+            }
+
+            sincronizarTodoInventarioUI();
+            const restante = obtenerStockDisponibleEnVivo(id);
+            mostrarToast(`✓ Agregado • Quedan ${restante} uds. en vitrina`);
+        }
+
+        function agregarPromoRapida() {
+            const stockLibre165 = obtenerStockDisponibleEnVivo(1);
+
+            if (stockLibre165 < 2) {
+                mostrarToast("⚠️ No hay suficientes unidades de 165 ml para agregar 2 más");
+                return;
+            }
+
+            agregarAlCarrito(1, 2);
+            abrirCarrito();
+        }
+
+        function cambiarCantidad(id, delta) {
+            const item = carrito.find(i => i.id === id);
+            if (!item) return;
+
+            const stockBodega = obtenerStockProducto(id);
+            if (delta > 0 && item.cantidad + delta > stockBodega) {
+                mostrarToast(`⚠️ Stock máximo alcanzado (${stockBodega} uds.)`);
+                return;
+            }
+
+            item.cantidad += delta;
+            if (item.cantidad <= 0) {
+                carrito = carrito.filter(i => i.id !== id);
+            }
+            sincronizarTodoInventarioUI();
+        }
+
+        function actualizarCarritoUI() {
+            const lista = document.getElementById('lista-carrito');
+            const bloqueTotales = document.getElementById('bloque-totales');
+            const contadorNav = document.getElementById('contador-nav');
+            const alertaPromo = document.getElementById('mensaje-promo-carrito');
+
+            const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+            contadorNav.textContent = totalItems;
+
+            if (carrito.length === 0) {
+                lista.innerHTML = `
+                    <div style="text-align: center; padding: 3rem 1rem; color: var(--texto-suave);">
+                        <div style="font-size: 3rem; margin-bottom: 0.8rem;">🛒</div>
+                        <p>Aún no has seleccionado productos de la vitrina.</p>
+                        <button class="btn-primario" style="margin-top: 1rem;" onclick="cerrarCarrito()">Ir a la Vitrina</button>
+                    </div>
+                `;
+                bloqueTotales.style.display = 'none';
+                alertaPromo.style.display = 'none';
+                return;
+            }
+
+            lista.innerHTML = '';
+            let subtotal = 0;
+
+            carrito.forEach(item => {
+                const srcFoto = obtenerSrcProducto(item);
+                const fallbackSeguro = crearIlustracionSVG(item.nombre, item.categoriaTexto);
+                const stockMax = obtenerStockProducto(item.id);
+                const stockRestante = Math.max(0, stockMax - item.cantidad);
+                subtotal += item.precio * item.cantidad;
+                lista.innerHTML += `
+                    <div class="item-carrito">
+                        <div class="item-carrito-info">
+                            <img src="${srcFoto}" alt="${item.nombre}" class="item-thumb" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackSeguro}';">
+                            <div>
+                                <strong style="color: var(--vino-oscuro); display: block; font-size: 0.92rem;">${item.nombre}</strong>
+                                <span style="font-size: 0.82rem; color: var(--texto-suave);">$${item.precio.toFixed(2)} c/u • Restante: ${stockRestante}</span>
+                            </div>
+                        </div>
+                        <div class="item-controles">
+                            <button class="btn-cant" onclick="cambiarCantidad(${item.id}, -1)">-</button>
+                            <span style="font-weight: 700; min-width: 20px; text-align: center;">${item.cantidad}</span>
+                            <button class="btn-cant" ${item.cantidad >= stockMax ? 'disabled' : ''} onclick="cambiarCantidad(${item.id}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const item165 = carrito.find(i => i.id === 1);
+            let descuento = 0;
+
+            if (item165) {
+                const pares = Math.floor(item165.cantidad / 2);
+                descuento = pares * 1.00;
+                const stock165 = obtenerStockProducto(1);
+
+                if (item165.cantidad % 2 === 1 && stock165 > item165.cantidad) {
+                    alertaPromo.style.display = 'block';
+                    alertaPromo.innerHTML = `💡 <strong>¡Tip de ahorro!</strong> Agrega 1 botella más de 165 ml y llévate el par por <strong>$5.00</strong> (ahorras $1.00).`;
+                } else if (pares > 0) {
+                    alertaPromo.style.display = 'block';
+                    alertaPromo.innerHTML = `🎉 <strong>¡Promoción aplicada!</strong> Estás ahorrando <strong>$${descuento.toFixed(2)}</strong> con la oferta 2 x $5.`;
+                } else {
+                    alertaPromo.style.display = 'none';
+                }
+            } else {
+                alertaPromo.style.display = 'none';
+            }
+
+            const totalFinal = subtotal - descuento;
+
+            document.getElementById('subtotal-txt').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('descuento-txt').textContent = `-$${descuento.toFixed(2)}`;
+            document.getElementById('total-txt').textContent = `$${totalFinal.toFixed(2)}`;
+            bloqueTotales.style.display = 'block';
+
+            actualizarDetallePago();
+        }
+
+        function copiarTexto(texto, etiqueta) {
+            navigator.clipboard.writeText(texto).then(() => {
+                mostrarToast(`✓ ${etiqueta} copiado: ${texto}`);
+            }).catch(() => {
+                mostrarToast(`Dato: ${texto}`);
+            });
+        }
+
+        function actualizarDetallePago() {
+            const metodo = document.getElementById('metodo-pago').value;
+            const contenedor = document.getElementById('contenedor-detalle-pago');
+            const totalActual = document.getElementById('total-txt').textContent;
+            const btnSubmit = document.getElementById('btn-submit-pedido');
+
+            if (metodo === 'efectivo') {
+                contenedor.innerHTML = `
+                    <div class="panel-pago-detalle">
+                        <h5>💵 Cancelación en Efectivo en Tienda</h5>
+                        <p style="color: var(--texto-suave); margin-bottom: 0.4rem;">
+                            Tu pedido quedará separado por <strong>24 horas</strong> en el local elegido. Cancela exactamente <strong>${totalActual}</strong> al momento de retirar.
+                        </p>
+                        <div style="background: #e8f5e9; color: var(--verde-exito); padding: 0.45rem 0.7rem; border-radius: 8px; font-weight: 600; font-size: 0.8rem;">
+                            ✓ No requiere pago adelantado. Presenta tu factura en caja.
+                        </div>
+                    </div>
+                `;
+            } 
+            else if (metodo === 'transferencia') {
+                contenedor.innerHTML = `
+                    <div class="panel-pago-detalle">
+                        <h5>🏦 Datos para Transferencia Bancaria</h5>
+                        <p style="color: var(--texto-suave); margin-bottom: 0.6rem;">
+                            Transfiere <strong>${totalActual}</strong> a nuestra cuenta oficial e ingresa el número de comprobante para asegurar tu pedido:
+                        </p>
+                        <div class="dato-bancario-fila">
+                            <span><strong>Banco:</strong> ${CONFIG_PAGO.bancoNombre}</span>
+                        </div>
+                        <div class="dato-bancario-fila">
+                            <span><strong>${CONFIG_PAGO.tipoCuenta}:</strong> ${CONFIG_PAGO.numeroCuenta}</span>
+                            <button type="button" class="btn-copiar" onclick="copiarTexto('${CONFIG_PAGO.numeroCuenta}', 'Cuenta')">Copiar</button>
+                        </div>
+                        <div class="dato-bancario-fila">
+                            <span><strong>Titular:</strong> ${CONFIG_PAGO.titularCuenta}</span>
+                        </div>
+                        <div class="dato-bancario-fila" style="margin-bottom: 0.8rem;">
+                            <span><strong>CI / RUC:</strong> ${CONFIG_PAGO.cedulaRuc}</span>
+                            <button type="button" class="btn-copiar" onclick="copiarTexto('${CONFIG_PAGO.cedulaRuc}', 'CI/RUC')">Copiar</button>
+                        </div>
+
+                        <div class="campo" style="margin-bottom: 0;">
+                            <label style="color: var(--vino-principal);">N° de Comprobante / Referencia *</label>
+                            <input type="text" id="num-comprobante" required placeholder="Ej. 4589210 (Obligatorio para validar)">
+                        </div>
+                    </div>
+                `;
+            } 
+            else if (metodo === 'deuna') {
+                const bloqueQR = CONFIG_PAGO.imagenQR 
+                    ? `<div style="text-align:center; margin: 0.6rem 0;"><img src="${CONFIG_PAGO.imagenQR}" alt="QR DeUna" style="max-width: 150px; border-radius: 10px; border: 1px solid #ddd;"></div>` 
+                    : '';
+
+                contenedor.innerHTML = `
+                    <div class="panel-pago-detalle">
+                        <h5><span class="deuna-badge">DeUna!</span> Pago Móvil Rápido</h5>
+                        <p style="color: var(--texto-suave); margin-bottom: 0.6rem;">
+                            Escanea el código QR en el local al retirar o paga ahora mismo al número autorizado por <strong>${totalActual}</strong>:
+                        </p>
+                        ${bloqueQR}
+                        <div class="dato-bancario-fila" style="margin-bottom: 0.7rem;">
+                            <span><strong>Celular DeUna!:</strong> ${CONFIG_PAGO.numeroDeUna}</span>
+                            <button type="button" class="btn-copiar" onclick="copiarTexto('${CONFIG_PAGO.numeroDeUna}', 'Número DeUna!')">Copiar</button>
+                        </div>
+
+                        <div class="campo" style="margin-bottom: 0;">
+                            <label>N° de referencia DeUna! (Opcional si pagas al retirar)</label>
+                            <input type="text" id="num-comprobante" placeholder="Ej. 982341 (Déjalo vacío si pagas en tienda)">
+                        </div>
+                    </div>
+                `;
+            }
+
+            btnSubmit.textContent = "Generar Factura y Separar Pedido";
+        }
+
+        function ejecutarEnvioAutomatico(datosPedido, urlWA) {
+            const boxEstado = document.getElementById('estado-envio-box');
+
+            if (CONFIG_PAGO.webhookEnvioSilencioso) {
+                boxEstado.textContent = `Enviando pedido ${datosPedido.codigo} al contacto de la empresa...`;
+                fetch(CONFIG_PAGO.webhookEnvioSilencioso, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        telefonoEmpresa: CONFIG_PAGO.whatsappNegocio,
+                        pedido: datosPedido
+                    })
+                })
+                .then(() => {
+                    boxEstado.textContent = `✓ Pedido ${datosPedido.codigo} enviado al contacto de la empresa.`;
+                })
+                .catch(() => {
+                    window.open(urlWA, '_blank', 'noopener,noreferrer');
+                    boxEstado.textContent = `✓ Envío iniciado hacia el contacto de la empresa (${datosPedido.codigo}).`;
+                });
+                return;
+            }
+
+            window.open(urlWA, '_blank', 'noopener,noreferrer');
+            boxEstado.textContent = `✓ Factura ${datosPedido.codigo} registrada y enviada al contacto de la empresa.`;
+        }
+
+        function descargarComprobanteTXT() {
+            if (!ultimoComprobanteData) return;
+
+            const d = ultimoComprobanteData;
+            const contenidoTXT = [
+                "==========================================",
+                '     VINO Y MERMELADA "EL JUNTEÑITO"',
+                "     FACTURA / COMPROBANTE DE RETIRO",
+                "==========================================",
+                `Código / Barras  : ||| ${d.codigo} |||`,
+                `Fecha y Hora     : ${d.fechaHora}`,
+                `Cliente          : ${d.nombre}`,
+                `Teléfono / WA    : ${d.telefono}`,
+                `Local Autorizado : ${d.local}`,
+                `Forma de Pago    : ${d.textoMetodo}`,
+                `Estado de Pago   : ${d.estadoPagoLimpio}`,
+                "------------------------------------------",
+                "DETALLE DE PRODUCTOS:",
+                ...d.itemsLista.map(i => `  * ${i.cantidad}x ${i.nombre} -> $${(i.precio * i.cantidad).toFixed(2)}`),
+                "------------------------------------------",
+                `Subtotal         : ${d.subtotal}`,
+                `Descuento Promo  : ${d.descuento}`,
+                `TOTAL A CANCELAR : ${d.total}`,
+                "==========================================",
+                "Presente esta factura y su código en el",
+                "local autorizado seleccionado dentro de las",
+                "próximas 24 horas para retirar su pedido.",
+                "¡Gracias por preferir lo natural!"
+            ].join("\n");
+
+            const blob = new Blob([contenidoTXT], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const enlace = document.createElement("a");
+            enlace.href = url;
+            enlace.download = `Factura_${d.codigo}_El_Juntenito.txt`;
+            document.body.appendChild(enlace);
+            enlace.click();
+            document.body.removeChild(enlace);
+            URL.revokeObjectURL(url);
+            mostrarToast(`✓ Factura ${d.codigo} descargada`);
+        }
+
+        function imprimirComprobantePDF() {
+            if (!ultimoComprobanteData) return;
+            const d = ultimoComprobanteData;
+            const ventanaImpresion = window.open("", "_blank", "width=500,height=740");
+            if (!ventanaImpresion) {
+                mostrarToast("Permite ventanas emergentes para imprimir/guardar PDF");
+                return;
+            }
+
+            const logoHTML = generarSVGLogoVino();
+            const barcodeSVG = generarCodigoBarrasSVG(d.codigo);
+
+            const filasItems = d.itemsLista.map(i => `
+                <tr>
+                    <td>${i.cantidad}</td>
+                    <td>${i.nombre}</td>
+                    <td style="text-align:right;">$${i.precio.toFixed(2)}</td>
+                    <td style="text-align:right;"><strong>$${(i.precio * i.cantidad).toFixed(2)}</strong></td>
+                </tr>
+            `).join("");
+
+            ventanaImpresion.document.write(`
+                <!DOCTYPE html>
+                <html lang="es">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Factura ${d.codigo} - El Junteñito</title>
+                    <style>
+                        body {
+                            font-family: 'Segoe UI', Arial, sans-serif;
+                            padding: 20px;
+                            color: #23181d;
+                            background: #fcf9f5;
+                        }
+                        .hoja-factura {
+                            max-width: 440px;
+                            margin: auto;
+                            background: #ffffff;
+                            border: 2px solid #721445;
+                            border-radius: 16px;
+                            padding: 22px;
+                            box-shadow: 0 8px 24px rgba(74,14,46,0.12);
+                        }
+                        .cabecera {
+                            text-align: center;
+                            border-bottom: 2px solid #f4e3c3;
+                            padding-bottom: 14px;
+                            margin-bottom: 14px;
+                        }
+                        .cabecera h2 {
+                            margin: 8px 0 2px;
+                            color: #4a0e2e;
+                            font-family: Georgia, serif;
+                            font-size: 21px;
+                        }
+                        .cabecera .sub {
+                            color: #9b1c5e;
+                            font-size: 11px;
+                            font-weight: bold;
+                            letter-spacing: 1.5px;
+                            text-transform: uppercase;
+                        }
+                        .cabecera .dir {
+                            font-size: 11px;
+                            color: #63535b;
+                            margin-top: 3px;
+                        }
+                        .barcode-box {
+                            border: 1.5px dashed #721445;
+                            border-radius: 10px;
+                            padding: 10px 14px 6px;
+                            text-align: center;
+                            margin-bottom: 14px;
+                            background: #fff;
+                        }
+                        .barcode-box svg {
+                            width: 100%;
+                            max-width: 260px;
+                            height: 50px;
+                        }
+                        .barcode-num {
+                            font-family: 'Courier New', monospace;
+                            font-size: 16px;
+                            font-weight: bold;
+                            letter-spacing: 4px;
+                            color: #4a0e2e;
+                            margin-top: 4px;
+                        }
+                        .datos-cliente {
+                            background: #faf6f8;
+                            padding: 10px 12px;
+                            border-radius: 10px;
+                            font-size: 12.5px;
+                            line-height: 1.6;
+                            margin-bottom: 14px;
+                        }
+                        table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            font-size: 12.5px;
+                            margin-bottom: 14px;
+                        }
+                        th {
+                            background: #4a0e2e;
+                            color: #ffffff;
+                            padding: 7px 6px;
+                            text-align: left;
+                            font-size: 11px;
+                            text-transform: uppercase;
+                        }
+                        td {
+                            padding: 7px 6px;
+                            border-bottom: 1px solid #eee;
+                        }
+                        .totales {
+                            border-top: 2px dashed #d4a359;
+                            padding-top: 10px;
+                            font-size: 13px;
+                        }
+                        .totales .fila-t {
+                            display: flex;
+                            justify-content: space-between;
+                            margin-bottom: 4px;
+                        }
+                        .totales .final {
+                            font-size: 17px;
+                            font-weight: bold;
+                            color: #4a0e2e;
+                            margin-top: 6px;
+                            padding-top: 6px;
+                            border-top: 1px solid #eee;
+                        }
+                        .pie {
+                            margin-top: 16px;
+                            padding-top: 10px;
+                            border-top: 1px solid #f0e6eb;
+                            font-size: 11px;
+                            color: #63535b;
+                            text-align: center;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="hoja-factura">
+                        <div class="cabecera">
+                            ${logoHTML}
+                            <h2>Vino y Mermelada "El Junteñito"</h2>
+                            <div class="sub">Tradición Artesanal de Ciruela</div>
+                            <div class="dir">Comuna Juntas del Pacífico • Santa Elena, Ecuador</div>
+                        </div>
+
+                        <div class="barcode-box">
+                            ${barcodeSVG}
+                            <div class="barcode-num">${d.codigo}</div>
+                        </div>
+
+                        <div class="datos-cliente">
+                            <div><strong>Fecha de Emisión:</strong> ${d.fechaHora}</div>
+                            <div><strong>Cliente:</strong> ${d.nombre}</div>
+                            <div><strong>Teléfono:</strong> ${d.telefono}</div>
+                            <div><strong>Local de Retiro:</strong> ${d.local}</div>
+                            <div><strong>Forma de Pago:</strong> ${d.textoMetodo}</div>
+                            <div><strong>Estado:</strong> ${d.estadoPagoLimpio}</div>
+                        </div>
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Cant.</th>
+                                    <th>Descripción</th>
+                                    <th style="text-align:right;">P. Unit</th>
+                                    <th style="text-align:right;">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${filasItems}
+                            </tbody>
+                        </table>
+
+                        <div class="totales">
+                            <div class="fila-t"><span>Subtotal:</span><span>${d.subtotal}</span></div>
+                            <div class="fila-t" style="color:#2e7d32;"><span>Descuento Promo (2x$5):</span><span>${d.descuento}</span></div>
+                            <div class="fila-t final"><span>TOTAL A CANCELAR:</span><span>${d.total}</span></div>
+                        </div>
+
+                        <div class="pie">
+                            Presente este comprobante con código de barras en el local autorizado dentro de las próximas 24 horas.<br>
+                            <strong>¡Gracias por disfrutar lo natural!</strong>
+                        </div>
+                    </div>
+                    <script>window.onload = function() { setTimeout(function() { window.print(); }, 350); };<\/script>
+                </body>
+                </html>
+            `);
+            ventanaImpresion.document.close();
+        }
+
+        function confirmarPedido(e) {
+            e.preventDefault();
+
+            const inventarioActual = obtenerInventarioActual();
+            for (const item of carrito) {
+                const stockDisp = Math.max(0, parseInt(inventarioActual[item.id], 10) || 0);
+                if (item.cantidad > stockDisp) {
+                    mostrarToast(`⚠️ Stock insuficiente para ${item.nombre} (disp: ${stockDisp})`);
+                    sincronizarTodoInventarioUI();
+                    return;
+                }
+            }
+
+            const nombre = document.getElementById('cliente-nombre').value.trim();
+            const telefono = document.getElementById('cliente-telefono').value.trim();
+            const local = document.getElementById('local-retiro').value;
+            const metodoCodigo = document.getElementById('metodo-pago').value;
+            const subtotal = document.getElementById('subtotal-txt').textContent;
+            const descuento = document.getElementById('descuento-txt').textContent;
+            const total = document.getElementById('total-txt').textContent;
+            const totalNumerico = parseFloat(total.replace('$', '')) || 0;
+
+            const inputComprobante = document.getElementById('num-comprobante');
+            const comprobante = inputComprobante ? inputComprobante.value.trim() : "";
+
+            let textoMetodo = "";
+            let estadoPagoTexto = "";
+            let estadoPagoLimpio = "";
+            let detallePagoTicket = "";
+            let detallePagoWA = "";
+
+            if (metodoCodigo === "efectivo") {
+                textoMetodo = "Cancelar en efectivo al retirar en el local";
+                estadoPagoLimpio = "Pendiente de pago en tienda (Reserva 24h)";
+                estadoPagoTexto = estadoPagoLimpio;
+                detallePagoTicket = `<strong>Forma de Pago:</strong> ${textoMetodo}<br><strong>Estado:</strong> <span style="color:#d97706; font-weight:700;">${estadoPagoTexto}</span>`;
+                detallePagoWA = `*Forma de pago:* ${textoMetodo}%0A*Estado:* ${estadoPagoTexto}`;
+            } 
+            else if (metodoCodigo === "transferencia") {
+                textoMetodo = "Transferencia Bancaria anticipada";
+                estadoPagoLimpio = `Comprobante registrado #${comprobante}`;
+                estadoPagoTexto = estadoPagoLimpio;
+                detallePagoTicket = `<strong>Forma de Pago:</strong> ${textoMetodo}<br><strong>Comprobante N°:</strong> <span style="color:var(--verde-exito); font-weight:700;">${comprobante}</span>`;
+                detallePagoWA = `*Forma de pago:* ${textoMetodo}%0A*Comprobante N°:* ${comprobante}`;
+            } 
+            else if (metodoCodigo === "deuna") {
+                textoMetodo = "DeUna! / Pago móvil";
+                if (comprobante !== "") {
+                    estadoPagoLimpio = `Pagado vía DeUna! (Ref. #${comprobante})`;
+                    estadoPagoTexto = estadoPagoLimpio;
+                    detallePagoTicket = `<strong>Forma de Pago:</strong> ${textoMetodo}<br><strong>Comprobante DeUna!:</strong> <span style="color:var(--verde-exito); font-weight:700;">#${comprobante}</span>`;
+                    detallePagoWA = `*Forma de pago:* ${textoMetodo}%0A*Ref. DeUna!:* #${comprobante}`;
+                } else {
+                    estadoPagoLimpio = "Paga con DeUna! al momento del retiro";
+                    estadoPagoTexto = estadoPagoLimpio;
+                    detallePagoTicket = `<strong>Forma de Pago:</strong> ${textoMetodo}<br><strong>Estado:</strong> <span style="color:#4b187a; font-weight:700;">${estadoPagoTexto}</span>`;
+                    detallePagoWA = `*Forma de pago:* ${textoMetodo} (al retirar en tienda)`;
+                }
+            }
+
+            const codigo = 'EJ-' + Math.floor(1000 + Math.random() * 9000);
+            const itemsCopia = carrito.map(i => ({ ...i }));
+            const filasTablaHTML = itemsCopia.map(i => `
+                <tr>
+                    <td>${i.cantidad}x</td>
+                    <td>${i.nombre}</td>
+                    <td>$${(i.precio * i.cantidad).toFixed(2)}</td>
+                </tr>
+            `).join('');
+            const resumenTextoPlano = itemsCopia.map(i => `- ${i.cantidad}x ${i.nombre}`).join('%0A');
+            const fechaHora = new Date().toLocaleString('es-EC');
+            const fechaISO = obtenerFechaISOActual();
+
+            itemsCopia.forEach(item => {
+                const actual = Math.max(0, parseInt(inventarioActual[item.id], 10) || 0);
+                inventarioActual[item.id] = Math.max(0, actual - item.cantidad);
+            });
+
+            ultimoComprobanteData = {
+                codigo,
+                fechaHora,
+                fechaISO,
+                nombre,
+                telefono,
+                local,
+                textoMetodo,
+                estadoPagoLimpio,
+                subtotal,
+                descuento,
+                total,
+                totalNumerico,
+                itemsLista: itemsCopia
+            };
+
+            guardarNuevoRegistroPedido(ultimoComprobanteData);
+
+            document.getElementById('codigo-generado').textContent = codigo;
+            document.getElementById('contenedor-codigo-barras').innerHTML = generarCodigoBarrasSVG(codigo);
+
+            document.getElementById('detalle-ticket').innerHTML = `
+                <div style="margin-bottom: 0.6rem; border-bottom: 1px dashed #d8c7d0; padding-bottom: 0.5rem;">
+                    <strong>Fecha:</strong> ${fechaHora}<br>
+                    <strong>Cliente:</strong> ${nombre} (${telefono})<br>
+                    <strong>Local de Retiro:</strong> ${local}<br>
+                    ${detallePagoTicket}
+                </div>
+                <table class="factura-tabla-detalle">
+                    <thead>
+                        <tr>
+                            <th>Cant.</th>
+                            <th>Producto</th>
+                            <th>Importe</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filasTablaHTML}
+                    </tbody>
+                </table>
+                <div style="margin-top: 0.65rem; text-align: right; font-size: 0.85rem;">
+                    <div>Subtotal: <strong>${subtotal}</strong></div>
+                    <div style="color: var(--verde-exito);">Descuento Promo: <strong>${descuento}</strong></div>
+                    <div style="font-size: 1.05rem; color: var(--vino-oscuro); margin-top: 3px;">
+                        Total a Cancelar: <strong style="color:var(--vino-principal);">${total}</strong>
+                    </div>
+                </div>
+            `;
+
+            const mensajeWA = `Hola *El Junteñito*, deseo confirmar mi pedido:%0A*Código:* ${codigo}%0A*Cliente:* ${nombre} (${telefono})%0A*Local de retiro:* ${local}%0A${detallePagoWA}%0A*Detalle:*%0A${resumenTextoPlano}%0A*Total:* ${total}`;
+            const urlWA = `https://wa.me/${CONFIG_PAGO.whatsappNegocio}?text=${mensajeWA}`;
+            document.getElementById('btn-enviar-directo').href = urlWA;
+
+            cerrarCarrito();
+            document.getElementById('modal-ticket').classList.add('activo');
+
+            carrito = [];
+            guardarInventario(inventarioActual);
+            e.target.reset();
+            actualizarDetallePago();
+
+            ejecutarEnvioAutomatico(ultimoComprobanteData, urlWA);
+        }
+
+        function abrirCarrito() {
+            actualizarCarritoUI();
+            document.getElementById('overlay-carrito').classList.add('abierto');
+        }
+
+        function cerrarCarrito() {
+            document.getElementById('overlay-carrito').classList.remove('abierto');
+        }
+
+        function cerrarSiFuera(e) {
+            if (e.target.id === 'overlay-carrito') cerrarCarrito();
+        }
+
+        function cerrarModalTicket() {
+            document.getElementById('modal-ticket').classList.remove('activo');
+        }
+
+        function mostrarToast(texto) {
+            const toast = document.getElementById('toast');
+            toast.textContent = texto;
+            toast.classList.add('visible');
+            setTimeout(() => toast.classList.remove('visible'), 2500);
+        }
+
+        actualizarEstadoAdminUI();
+        sincronizarImagenesFijas();
+        sincronizarTodoInventarioUI();
+    </script>
+</body>
+</html>
